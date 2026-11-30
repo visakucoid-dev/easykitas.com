@@ -1,0 +1,27 @@
+# WordPress lokal untuk uji coba (butuh Docker Desktop):  docker compose up -d
+# Buka http://localhost:8080 → selesaikan instalasi WordPress → aktifkan tema & 3 plugin EasyKitas.
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp
+      MARIADB_ROOT_PASSWORD: root
+    volumes: [dbdata:/var/lib/mysql]
+  wordpress:
+    image: wordpress:6-php8.2-apache
+    depends_on: [db]
+    ports: ["8080:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - ./wp-content/themes/easykitas:/var/www/html/wp-content/themes/easykitas
+      - ./wp-content/plugins/easykitas-core:/var/www/html/wp-content/plugins/easykitas-core
+      - ./wp-content/plugins/easykitas-seo:/var/www/html/wp-content/plugins/easykitas-seo
+      - ./wp-content/plugins/easykitas-autoupdate:/var/www/html/wp-content/plugins/easykitas-autoupdate
+volumes:
+  dbdata:

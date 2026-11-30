@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# kredensial & rahasia - jangan pernah di-commit
+rumahweb.txt
+*.env
+.env*
+wp-config.php

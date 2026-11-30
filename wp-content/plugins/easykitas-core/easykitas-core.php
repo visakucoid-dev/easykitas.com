@@ -1,0 +1,65 @@
+<?php
+/**
+ * Plugin Name:       EasyKitas Core
+ * Plugin URI:        https://easykitas.com
+ * Description:       Inti situs EasyKitas: 44 layanan KITAS/Visa/TKA/Legalitas (EN + ID), routing bilingual /id/, form lead + WhatsApp, pengaturan bisnis. Data layanan ikut ter-update otomatis saat plugin diperbarui.
+ * Version:           1.0.0
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
+ * Author:            EasyKitas
+ * License:           GPL-2.0-or-later
+ * Text Domain:       easykitas
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'EK_CORE_VER', '1.0.0' );
+define( 'EK_CORE_FILE', __FILE__ );
+define( 'EK_CORE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'EK_CORE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once EK_CORE_DIR . 'inc/data.php';
+require_once EK_CORE_DIR . 'inc/i18n.php';
+require_once EK_CORE_DIR . 'inc/cpt.php';
+require_once EK_CORE_DIR . 'inc/seed.php';
+require_once EK_CORE_DIR . 'inc/leads.php';
+require_once EK_CORE_DIR . 'inc/settings.php';
+require_once EK_CORE_DIR . 'inc/shortcodes.php';
+
+/**
+ * Aktivasi: daftarkan CPT/rewrite, seed halaman + layanan, flush rewrite.
+ */
+function ek_core_activate() {
+	ek_register_cpt();
+	ek_seed_pages();
+	ek_seed_services( true );
+	ek_register_rewrites();
+	flush_rewrite_rules();
+}
+register_activation_hook( EK_CORE_FILE, 'ek_core_activate' );
+
+function ek_core_deactivate() {
+	flush_rewrite_rules();
+}
+register_deactivation_hook( EK_CORE_FILE, 'ek_core_deactivate' );
+
+/**
+ * Auto-sync: bila versi plugin berubah (mis. data layanan diperbarui), seed ulang otomatis.
+ */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'ek_core_ver' ) !== EK_CORE_VER ) {
+			ek_seed_services( true );
+			update_option( 'ek_core_ver', EK_CORE_VER );
+			update_option( 'ek_flush_needed', 1 );
+		}
+		if ( get_option( 'ek_flush_needed' ) ) {
+			delete_option( 'ek_flush_needed' );
+			flush_rewrite_rules( false );
+		}
+	},
+	99
+);

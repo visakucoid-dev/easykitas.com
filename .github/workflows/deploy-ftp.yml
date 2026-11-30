@@ -1,0 +1,26 @@
+# OPSIONAL - deploy otomatis ke hosting (Rumahweb) via FTP, TANPA ubah DNS.
+# Nonaktif secara default: hanya jalan manual (Actions > Deploy to hosting (FTP) > Run workflow).
+# Aktifkan dengan menambah Secrets di repo: FTP_HOST, FTP_USER, FTP_PASS (dan FTP_DIR bila perlu).
+# Jangan pernah menaruh password FTP di dalam repo.
+name: Deploy to hosting (FTP)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload wp-content/themes & plugins
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          protocol: ftps
+          local-dir: ./wp-content/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/wp-content/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
