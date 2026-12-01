@@ -26,7 +26,7 @@ $n_cat = count( ek_categories() );
 		</div>
 
 		<div class="ek-hero-art">
-			<img class="ek-hero-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/photos/hero.jpg' ) ); ?>" width="1400" height="788" alt="<?php echo esc_attr( ek_tr( 'A diverse team discussing visa and relocation plans in a bright office', 'Tim beragam berdiskusi tentang rencana visa dan relokasi di kantor yang terang' ) ); ?>" fetchpriority="high">
+			<img class="ek-hero-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/photos/hero.jpg' ) ); ?>" width="1400" height="788" alt="<?php echo esc_attr( ek_tr( 'Colleagues from different backgrounds discussing visa plans in a bright office', 'Tim beragam berdiskusi tentang rencana visa dan relokasi di kantor yang terang' ) ); ?>" fetchpriority="high">
 			<div class="ek-chipcard ek-cc-1"><?php echo ek_icon( 'check', 18 ); // phpcs:ignore ?> <?php ek_e( 'Documents verified', 'Dokumen terverifikasi' ); ?></div>
 			<div class="ek-chipcard ek-cc-2"><?php echo ek_icon( 'clock', 18 ); // phpcs:ignore ?> <?php ek_e( 'Status tracked daily', 'Status dipantau harian' ); ?></div>
 		</div>
