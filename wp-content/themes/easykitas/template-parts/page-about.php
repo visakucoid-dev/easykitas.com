@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<li><?php echo ek_icon( 'check', 18 ); // phpcs:ignore ?> <span><?php ek_e( 'Every document reviewed before filing; every fee explained before you pay.', 'Setiap dokumen diperiksa sebelum diajukan; setiap biaya dijelaskan sebelum Anda membayar.' ); ?></span></li>
 			<li><?php echo ek_icon( 'check', 18 ); // phpcs:ignore ?> <span><?php ek_e( 'Your data stays private and is shared only with the authorities that need it.', 'Data Anda terjaga dan hanya dibagikan ke instansi yang memerlukan.' ); ?></span></li>
 		</ul>
+		<figure class="ek-figure"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/photos/about.jpg' ) ); ?>" width="1400" height="788" alt="<?php echo esc_attr( ek_tr( 'Colleagues discussing a visa application over a table', 'Rekan kerja berdiskusi tentang permohonan visa di meja rapat' ) ); ?>" loading="lazy"></figure>
 		<h2><?php ek_e( 'Who we help', 'Siapa yang kami bantu' ); ?></h2>
 		<p><?php ek_e( 'Business travellers, professionals taking up a job, investors, remote workers, retirees, students and families - plus companies that employ foreign staff and need RPTKA, KITAS and compliance handled correctly.', 'Pebisnis, profesional yang bekerja, investor, pekerja remote, pensiunan, pelajar, dan keluarga - serta perusahaan yang mempekerjakan tenaga kerja asing dan membutuhkan RPTKA, KITAS, dan kepatuhan yang benar.' ); ?></p>
 		<p class="center"><?php echo ek_cta_link( 'Talk to our team', 'Bicara dengan tim kami' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>

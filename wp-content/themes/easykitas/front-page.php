@@ -25,12 +25,8 @@ $n_cat = count( ek_categories() );
 			</ul>
 		</div>
 
-		<div class="ek-hero-art" aria-hidden="true">
-			<div class="ek-pass">
-				<div class="ek-pass-top"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/logo-icon.png' ) ); ?>" width="34" height="34" alt=""><span>ITAS · <?php ek_e( 'Limited Stay Permit', 'Izin Tinggal Terbatas' ); ?></span></div>
-				<div class="ek-pass-lines"><i></i><i></i><i></i></div>
-				<div class="ek-pass-foot"><span>REPUBLIK INDONESIA</span><b>KITAS</b></div>
-			</div>
+		<div class="ek-hero-art">
+			<img class="ek-hero-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/photos/hero.jpg' ) ); ?>" width="1400" height="788" alt="<?php echo esc_attr( ek_tr( 'A diverse team discussing visa and relocation plans in a bright office', 'Tim beragam berdiskusi tentang rencana visa dan relokasi di kantor yang terang' ) ); ?>" fetchpriority="high">
 			<div class="ek-chipcard ek-cc-1"><?php echo ek_icon( 'check', 18 ); // phpcs:ignore ?> <?php ek_e( 'Documents verified', 'Dokumen terverifikasi' ); ?></div>
 			<div class="ek-chipcard ek-cc-2"><?php echo ek_icon( 'clock', 18 ); // phpcs:ignore ?> <?php ek_e( 'Status tracked daily', 'Status dipantau harian' ); ?></div>
 		</div>
@@ -70,6 +66,33 @@ $n_cat = count( ek_categories() );
 					<h3><?php echo esc_html( ek_cat_name( $c ) ); ?></h3>
 					<p><?php echo esc_html( ek_cat_blurb( $c ) ); ?></p>
 					<span class="ek-more"><?php echo esc_html( count( ek_services_in( $c['id'] ) ) ); ?> <?php ek_e( 'services', 'layanan' ); ?> <?php echo ek_icon( 'arrow', 16 ); // phpcs:ignore ?></span>
+				</a>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+
+<section class="ek-section">
+	<div class="ek-wrap">
+		<div class="ek-sec-head center">
+			<p class="ek-eyebrow"><?php ek_e( 'Who we help', 'Siapa yang kami bantu' ); ?></p>
+			<h2><?php ek_e( 'Whatever brings you to Indonesia', 'Apa pun tujuan Anda ke Indonesia' ); ?></h2>
+		</div>
+		<div class="ek-grid ek-grid-4">
+			<?php
+			$personas = array(
+				array( 'photos/work.jpg', 'Professionals', 'Profesional', 'Taking a job with an Indonesian company? RPTKA, work KITAS and MERP, handled end to end.', 'Mulai bekerja di perusahaan Indonesia? RPTKA, KITAS kerja, dan MERP diurus tuntas.', 'work-kitas' ),
+				array( 'photos/investor.jpg', 'Investors & founders', 'Investor & pendiri usaha', 'Set up a PT PMA, get your licences and an investor KITAS in the right order.', 'Dirikan PT PMA, urus perizinan, dan KITAS investor dengan urutan yang benar.', 'investor-kitas' ),
+				array( 'photos/family.jpg', 'Families', 'Keluarga', 'Joining a spouse or family? Family KITAS, mixed marriage and child registration.', 'Bergabung dengan pasangan/keluarga? KITAS keluarga, perkawinan campur, dan pelaporan anak.', 'family-kitas' ),
+				array( 'photos/retire.jpg', 'Retirees & long-stayers', 'Pensiunan & penetap jangka panjang', 'Retirement KITAS, Second Home Visa and long-stay options for 55+.', 'KITAS lansia, Second Home Visa, dan opsi tinggal jangka panjang untuk usia 55+.', 'retirement-kitas' ),
+			);
+			foreach ( $personas as $pr ) :
+				?>
+				<a class="ek-card ek-persona" href="<?php echo esc_url( ek_service_url( $pr[5] ) ); ?>">
+					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . $pr[0] ) ); ?>" width="800" height="534" alt="<?php echo esc_attr( ek_tr( $pr[1], $pr[2] ) ); ?>" loading="lazy">
+					<h3><?php echo esc_html( ek_tr( $pr[1], $pr[2] ) ); ?></h3>
+					<p><?php echo esc_html( ek_tr( $pr[3], $pr[4] ) ); ?></p>
+					<span class="ek-more"><?php ek_e( 'Learn more', 'Selengkapnya' ); ?> <?php echo ek_icon( 'arrow', 16 ); // phpcs:ignore ?></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
