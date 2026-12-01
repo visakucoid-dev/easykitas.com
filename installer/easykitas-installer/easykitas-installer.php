@@ -2,7 +2,7 @@
 /**
  * Plugin Name: EasyKitas Installer
  * Description: Pasang-sekali-klik: saat diaktifkan, memasang & mengaktifkan tema EasyKitas + plugin Core, SEO, Auto Updates. Setelah selesai plugin ini boleh dinonaktifkan/dihapus.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      EasyKitas
  * License:     GPL-2.0-or-later
  */
@@ -44,6 +44,17 @@ function ek_inst_run() {
 	update_option( 'ek_installer_log', $log, false );
 }
 register_activation_hook( __FILE__, 'ek_inst_run' );
+
+// Bila installer versi baru diunggah (menimpa yang lama), jalankan ulang otomatis di login admin berikutnya.
+add_action(
+	'admin_init',
+	function () {
+		if ( get_option( 'ek_installer_ver' ) !== '1.0.1' && current_user_can( 'activate_plugins' ) ) {
+			update_option( 'ek_installer_ver', '1.0.1', false );
+			ek_inst_run();
+		}
+	}
+);
 
 add_action(
 	'admin_notices',

@@ -3,7 +3,7 @@
  * Plugin Name:       EasyKitas Core
  * Plugin URI:        https://easykitas.com
  * Description:       Inti situs EasyKitas: 44 layanan KITAS/Visa/TKA/Legalitas (EN + ID), routing bilingual /id/, form lead + WhatsApp, pengaturan bisnis. Data layanan ikut ter-update otomatis saat plugin diperbarui.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            EasyKitas
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EK_CORE_VER', '1.0.0' );
+define( 'EK_CORE_VER', '1.0.1' );
 define( 'EK_CORE_FILE', __FILE__ );
 define( 'EK_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EK_CORE_URL', plugin_dir_url( __FILE__ ) );

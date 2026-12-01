@@ -6,6 +6,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Slug halaman yang dirender oleh tema EasyKitas (bukan Elementor). */
+function ek_managed_page_slugs() {
+	return array( 'home', 'services', 'how-it-works', 'about', 'faq', 'contact', 'blog', 'privacy-policy', 'terms' );
+}
+
+/**
+ * Halaman lama dari template Elementor memakai template halaman "elementor_header_footer/canvas"
+ * yang mengalahkan template tema. Untuk halaman yang kita kelola, paksa template default & matikan mode Elementor.
+ */
+add_filter(
+	'get_post_metadata',
+	function ( $value, $object_id, $meta_key, $single ) {
+		if ( is_admin() || ! in_array( $meta_key, array( '_wp_page_template', '_elementor_edit_mode' ), true ) ) {
+			return $value;
+		}
+		$slug = (string) get_post_field( 'post_name', $object_id );
+		if ( 'page' !== get_post_type( $object_id ) || ! in_array( $slug, ek_managed_page_slugs(), true ) ) {
+			return $value;
+		}
+		$v = ( '_wp_page_template' === $meta_key ) ? 'default' : '';
+		return $single ? $v : array( $v );
+	},
+	10,
+	4
+);
+
 /** Buat/rapikan halaman wajib. */
 function ek_seed_pages() {
 	$pages = array(
