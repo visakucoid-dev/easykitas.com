@@ -10,7 +10,15 @@ Website jasa visa, KITAS/KITAP, RPTKA, dan legalitas usaha Indonesia. Berjalan d
 | `plugins/easykitas-seo` | Mesin SEO: meta, canonical, hreflang, Schema.org, sitemap, robots, `llms.txt`, IndexNow, internal link otomatis, redirect, log 404. |
 | `plugins/easykitas-autoupdate` | Konten segar otomatis: pantau berita visa/KITAS tiap 6 jam, ringkasan mingguan terbit sendiri (opsional ditulis Claude API). |
 
-## Pasang (±10 menit)
+## Pasang - cara tercepat (1 file)
+
+1. WordPress admin → **Plugins → Add New → Upload Plugin** → pilih **`easykitas-installer.zip`** (ada di `dist/` atau di artifact CI GitHub) → **Install Now → Activate**.
+2. Selesai: tema + 3 plugin terpasang & aktif otomatis, 44 layanan terisi.
+3. **Settings → EasyKitas** (isi WhatsApp/email/alamat) → **Settings → Permalinks → Save**. Plugin installer boleh dihapus.
+
+Cara manual per-ZIP ada di bawah.
+
+## Pasang manual (±10 menit)
 
 1. `python scripts/build_zips.py` → hasil di folder `dist/`.
 2. WordPress admin → **Appearance → Themes → Add New → Upload** → `easykitas-theme.zip` → Activate.
