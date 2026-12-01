@@ -37,7 +37,6 @@ function ek_au_tag_rules() {
 		'/retire|lansia|pension/i'             => 'retirement-kitas',
 		'/student|pelajar|mahasiswa/i'         => 'student-kitas',
 		'/kitas|itas|stay permit|izin tinggal/i' => 'work-kitas',
-		'/visa/i'                              => 'single-entry-visa-c1',
 	);
 }
 

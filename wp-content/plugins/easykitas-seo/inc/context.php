@@ -86,7 +86,7 @@ function ek_seo_ctx() {
 		}
 		$short        = $s ? ek_sv( $s, 'short' ) : get_the_excerpt( $pid );
 		$ctx['title'] = $t;
-		$ctx['desc']  = ek_seo_trim( $short . ( 'id' === $lang ? ' Syarat, proses, estimasi waktu & FAQ. Konsultasi gratis.' : ' Requirements, process, timeline & FAQs. Free consultation.' ), 158 );
+		$ctx['desc']  = ek_seo_trim( $short . ( 'id' === $lang ? ' Syarat, proses & FAQ.' : ' Requirements, process & FAQs.' ), 158 );
 		$ctx['url']   = ek_service_url( get_post_field( 'post_name', $pid ), $lang );
 		$ctx['type']  = 'WebPage';
 		$ctx['service'] = $s;
@@ -144,7 +144,14 @@ function ek_seo_ctx() {
 		$crumbs[]     = array( 'Insights', get_permalink( (int) get_option( 'page_for_posts' ) ) );
 		$crumbs[]     = array( get_the_title( $pid ), $ctx['url'] );
 	} else {
-		$ctx['title']   = wp_get_document_title();
+		// Jangan panggil wp_get_document_title() di sini: itu memicu filter pre_get_document_title → rekursi.
+		if ( is_404() ) {
+			$ctx['title'] = ( 'id' === $lang ? 'Halaman tidak ditemukan' : 'Page not found' ) . " | $brand";
+		} elseif ( is_search() ) {
+			$ctx['title'] = ( 'id' === $lang ? 'Hasil pencarian' : 'Search results' ) . " | $brand";
+		} else {
+			$ctx['title'] = wp_strip_all_tags( get_the_archive_title() ) . " | $brand";
+		}
 		$ctx['desc']    = '';
 		$ctx['url']     = home_url( add_query_arg( array() ) );
 		$ctx['noindex'] = is_search() || is_404() || is_author() || is_date() || is_tag() || is_attachment();
