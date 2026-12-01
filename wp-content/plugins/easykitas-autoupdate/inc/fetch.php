@@ -62,12 +62,16 @@ function ek_au_fetch_now() {
 	foreach ( $items as $it ) {
 		$seen[ $it['id'] ] = true;
 	}
-	$new = 0;
+	$new   = 0;
+	$start = time();
 	foreach ( ek_au_queries() as $q ) {
+		if ( time() - $start > 20 ) {
+			break; // jaga agar tidak melewati batas waktu PHP di hosting bersama.
+		}
 		list( $query, $lang ) = $q;
 		$url = 'https://news.google.com/rss/search?q=' . rawurlencode( $query . ' when:14d' )
 			. '&hl=' . ( 'id' === $lang ? 'id' : 'en-ID' ) . '&gl=ID&ceid=ID:' . ( 'id' === $lang ? 'id' : 'en' );
-		$res = wp_remote_get( $url, array( 'timeout' => 15, 'user-agent' => 'Mozilla/5.0 (compatible; EasyKitasBot/1.0; +' . home_url( '/' ) . ')' ) );
+		$res = wp_remote_get( $url, array( 'timeout' => 8, 'user-agent' => 'Mozilla/5.0 (compatible; EasyKitasBot/1.0; +' . home_url( '/' ) . ')' ) );
 		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 			continue;
 		}

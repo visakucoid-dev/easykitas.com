@@ -280,3 +280,14 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.ek-topbar,.ek-header,.ek-footer,.ek-wa-float,.ek-cta-band,.ek-svc-side{display:none}}
+
+/* Penguatan: pastikan tombol & tautan tidak ditimpa CSS lama */
+.ek-btn-primary,.ek-btn-primary:hover,.ek-btn-primary:focus{color:#fff!important}
+.ek-btn-ghost,.ek-btn-outline{color:var(--ink)!important}.ek-btn-outline:hover{color:#fff!important}
+.ek-header,.ek-topbar,.ek-footer{position:relative}.ek-header{position:sticky}
+/* Tabel & isi artikel */
+.ek-prose table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:.95rem;display:block;overflow-x:auto}
+.ek-prose th,.ek-prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.ek-prose th{background:var(--ivory);color:var(--ink);font-weight:700}
+.ek-prose h2{font-size:1.7rem}.ek-prose h3{font-size:1.25rem;margin-top:1.4em}.ek-prose h4{font-size:1.05rem;margin-top:1.1em}
+.ek-prose ul,.ek-prose ol{padding-left:1.3em}.ek-prose li{margin-bottom:.35em}

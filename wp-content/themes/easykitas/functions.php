@@ -56,9 +56,13 @@ add_action(
 		wp_dequeue_style( 'wp-block-library-theme' );
 		wp_dequeue_style( 'global-styles' );
 		wp_dequeue_style( 'classic-theme-styles' );
-		foreach ( array( 'elementor-frontend', 'elementor-icons', 'elementor-common', 'elementor-gf-local-roboto' ) as $h ) {
-			wp_dequeue_style( $h );
-			wp_dequeue_script( $h );
+		// Buang semua aset sisa Elementor / Jeg Kit / MetForm agar tidak menimpa desain.
+		foreach ( array( wp_styles()->queue, wp_scripts()->queue ) as $i => $queue ) {
+			foreach ( (array) $queue as $h ) {
+				if ( preg_match( '/^(elementor|e-|jkit|jeg|metform|elementskit|swiper|font-awesome|fontawesome)/i', $h ) ) {
+					0 === $i ? wp_dequeue_style( $h ) : wp_dequeue_script( $h );
+				}
+			}
 		}
 	},
 	100
