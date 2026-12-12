@@ -128,13 +128,17 @@ function ek_search_index() {
 		)
 	);
 	foreach ( $posts as $p ) {
+		if ( 'hello-world' === $p->post_name ) {
+			continue;
+		}
+		$title = html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' );
 		$out[] = array(
 			't' => 'guide',
-			'n' => get_the_title( $p ),
-			'd' => wp_trim_words( wp_strip_all_tags( $p->post_excerpt ? $p->post_excerpt : $p->post_content ), 26, '…' ),
+			'n' => $title,
+			'd' => html_entity_decode( wp_trim_words( wp_strip_all_tags( $p->post_excerpt ? $p->post_excerpt : $p->post_content ), 26, '…' ), ENT_QUOTES, 'UTF-8' ),
 			'u' => get_permalink( $p ),
 			'c' => $is_id ? 'Panduan' : 'Guide',
-			'k' => get_the_title( $p ),
+			'k' => $title,
 		);
 	}
 	return $out;
