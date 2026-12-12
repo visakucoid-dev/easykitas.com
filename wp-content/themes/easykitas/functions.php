@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EK_THEME_VER', '1.0.5' );
+define( 'EK_THEME_VER', '1.0.6' );
 
 add_action(
 	'after_setup_theme',
@@ -53,6 +53,12 @@ add_action(
 		$js_v  = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/main.js' ) );
 		wp_enqueue_style( 'ek-main', get_theme_file_uri( 'assets/css/main.css' ), array( 'ek-fonts' ), $css_v );
 		wp_enqueue_script( 'ek-main', get_theme_file_uri( 'assets/js/main.js' ), array(), $js_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+
+		// Animasi "jaringan" (Three.js dimuat malas oleh network.js saat seksi mendekati layar) - hanya di beranda.
+		if ( is_front_page() ) {
+			$net_v = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/network.js' ) );
+			wp_enqueue_script( 'ek-net', get_theme_file_uri( 'assets/js/network.js' ), array(), $net_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
 
 		// Bersihkan CSS bawaan WP / Elementor lama yang tidak dipakai tema ini.
 		wp_dequeue_style( 'wp-block-library' );

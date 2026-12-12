@@ -41,6 +41,29 @@ $n_cat = count( ek_categories() );
 	</div>
 </section>
 
+<section class="ek-net" id="jaringan" data-three="<?php echo esc_url( get_theme_file_uri( 'assets/js/three.min.js' ) ); ?>">
+	<canvas id="ek-net-3d" aria-hidden="true"></canvas>
+	<div class="ek-wrap ek-net-in">
+		<div class="ek-net-copy">
+			<p class="ek-eyebrow"><?php ek_e( 'One-stop guidance', 'Pendampingan satu pintu' ); ?></p>
+			<h2><?php ek_e( 'From one question to a permit that is done.', 'Dari satu pertanyaan, menjadi izin yang beres.' ); ?></h2>
+			<p><?php ek_e( 'Every day foreigners and business owners come to us to arrange stay permits, visas and company set-up. We guide you from choosing the right permit to the day your documents are complete.', 'Setiap hari warga negara asing dan pelaku usaha datang kepada kami untuk mengurus izin tinggal, visa, dan legalitas usaha. Kami mendampingi dari memilih jenis izin hingga dokumen selesai.' ); ?></p>
+			<ul>
+				<li><?php ek_e( 'The right permit chosen for your situation', 'Jenis izin dipilihkan sesuai kebutuhan' ); ?></li>
+				<li><?php ek_e( 'Requirements and timeline explained up front', 'Syarat dan estimasi waktu dijelaskan di awal' ); ?></li>
+				<li><?php ek_e( 'Documents and process guided end to end', 'Dokumen dan prosesnya didampingi sampai tuntas' ); ?></li>
+			</ul>
+			<div class="ek-hero-cta">
+				<a class="ek-btn ek-btn-primary" href="#finder"><?php ek_e( 'Find my visa', 'Cari visa saya' ); ?> <?php echo ek_icon( 'arrow', 18 ); // phpcs:ignore ?></a>
+				<?php echo ek_cta_link( 'Free consultation', 'Konsultasi gratis', 'ek-btn ek-btn-ghost' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</div>
+		</div>
+		<div class="ek-net-stage" id="ek-net-stage" aria-hidden="true">
+			<div class="ek-net-enso"><span class="ek-net-logo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/logo-icon.png' ) ); ?>" alt="" width="64" height="64"><span>Easy<b>Kitas</b></span></span></div>
+		</div>
+	</div>
+</section>
+
 <section class="ek-section ek-finder-sec" id="finder">
 	<div class="ek-wrap">
 		<div class="ek-sec-head center">
