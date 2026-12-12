@@ -1,7 +1,7 @@
 <?php
 /**
  * Indeks pencarian beranda: semua layanan, setiap kode visa / izin tinggal di daftar harga
- * (C1..C22B, D1..D12, E23..E33, visa China, layanan imigrasi) dan panduan blog.
+ * (C1..C22B, D1..D17, E23..E33, visa China, layanan imigrasi) dan panduan blog.
  * Dibuat di server (ikut bahasa aktif), dicari di browser oleh assets/js/search.js.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,9 +21,6 @@ function ek_search_service_for( $name ) {
 		'/^E32/i'                                                       => 'repatriation-kitas',
 		'/^E31/i'                                                       => 'family-kitas',
 		'/^E30/i'                                                       => 'student-kitas',
-		'/^C2\b/i'                                                      => 'business-visa-c2',
-		'/^C\d/i'                                                       => 'single-entry-visa-c1',
-		'/^D\d/i'                                                       => 'multiple-entry-visa-d1',
 		'/^[LM] /u'                                                     => 'outbound-visa-assistance',
 		'/eVOA/i'                                                       => 'visa-on-arrival',
 		'/VOA Extension|Bridging/i'                                     => 'visa-extension',
@@ -40,6 +37,26 @@ function ek_search_service_for( $name ) {
 		'/KITAP/i'                                                      => 'kitap-permanent-stay-permit',
 		'/PT PMA/i'                                                     => 'pt-pma-company-setup',
 	);
+	// Visa kunjungan: kode indeks (C = single entry, D = multiple entry) -> halaman spesifik.
+	static $visit = array(
+		'C1' => 'single-entry-visa-c1', 'C2' => 'business-visa-c2', 'C3' => 'medical-visit-visa-c3',
+		'C4' => 'government-assignment-visa-c4', 'C5' => 'media-press-visa-c5', 'C6' => 'social-activities-visa-c6',
+		'C7' => 'arts-culture-performance-visa-c7', 'C8' => 'sports-visa-c8', 'C9' => 'short-study-visa-c9',
+		'C10' => 'speaker-visa-c10', 'C11' => 'product-promotion-visa-c11', 'C12' => 'pre-investment-visa-c12',
+		'C13' => 'join-vessel-visa-c13', 'C14' => 'film-production-visa-c14', 'C15' => 'emergency-response-visa-c15',
+		'C16' => 'industrial-instructor-visa-c16', 'C17' => 'audit-inspection-visa-c17', 'C18' => 'work-trial-visa-c18',
+		'C19' => 'after-sales-service-visa-c19', 'C20' => 'machinery-installation-visa-c20',
+		'C21' => 'court-proceedings-visa-c21', 'C22' => 'internship-visa-c22',
+		'D1' => 'multiple-entry-visa-d1', 'D2' => 'multiple-entry-visa-d2', 'D3' => 'multiple-entry-visa-d3',
+		'D4' => 'multiple-entry-visa-d4', 'D7' => 'multiple-entry-visa-d7', 'D8' => 'multiple-entry-visa-d8',
+		'D12' => 'multiple-entry-visa-d12', 'D14' => 'multiple-entry-visa-d14', 'D17' => 'multiple-entry-visa-d17',
+	);
+	if ( preg_match( '/^([CD])(\d+)[A-Z]?\b/i', $name, $m ) ) {
+		$k = strtoupper( $m[1] ) . $m[2];
+		if ( isset( $visit[ $k ] ) && ek_service( $visit[ $k ] ) ) {
+			return $visit[ $k ];
+		}
+	}
 	foreach ( $rules as $re => $slug ) {
 		if ( preg_match( $re, $name ) && ek_service( $slug ) ) {
 			return $slug;

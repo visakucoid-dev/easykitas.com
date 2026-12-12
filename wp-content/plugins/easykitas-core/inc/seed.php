@@ -1,6 +1,6 @@
 <?php
 /**
- * Seed halaman wajib + 44 layanan (idempotent) + bersihkan konten template placeholder.
+ * Seed halaman wajib + 72 layanan (idempotent) + bersihkan konten template placeholder.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

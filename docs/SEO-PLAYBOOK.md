@@ -12,7 +12,7 @@ spam backlink, atau konten tiruan otomatis **sengaja tidak dipakai**: itu berisi
 | Faktor | Cara |
 |---|---|
 | Crawl & index | `sitemap.xml` + hreflang, `robots.txt`, IndexNow (Bing/DDG/Yandex/Naver/Seznam), URL bersih |
-| Relevansi | 44 halaman layanan + 7 kategori, tiap halaman: syarat, proses, peringatan, FAQ, dasar hukum (keyword long-tail lengkap EN+ID) |
+| Relevansi | 72 halaman layanan + 7 kategori, tiap halaman: syarat, proses, peringatan, FAQ, dasar hukum (keyword long-tail lengkap EN+ID) |
 | Rich result / AI answer | Schema Service, HowTo, FAQ, Breadcrumb, Organization; `llms.txt` untuk mesin AI |
 | Freshness nyata | Pantau berita 6 jam sekali; ringkasan mingguan; widget berita di beranda & halaman layanan |
 | Internal link | Mega-menu, footer, layanan terkait, auto-link di artikel |

@@ -6,14 +6,14 @@ Website jasa visa, KITAS/KITAP, RPTKA, dan legalitas usaha Indonesia. Berjalan d
 | Paket | Isi |
 |---|---|
 | `themes/easykitas` | Tema elegan oranye (logo asli EasyKitas), mega-menu, Visa Finder, halaman layanan super detail. |
-| `plugins/easykitas-core` | 44 layanan (EN+ID) lengkap: syarat, proses, peringatan, FAQ; routing `/id/`; form lead + WhatsApp; pengaturan bisnis. |
+| `plugins/easykitas-core` | 72 layanan (EN+ID) lengkap, termasuk 33 visa kunjungan C/D: syarat, proses, peringatan, FAQ; routing `/id/`; form lead + WhatsApp; pengaturan bisnis. |
 | `plugins/easykitas-seo` | Mesin SEO: meta, canonical, hreflang, Schema.org, sitemap, robots, `llms.txt`, IndexNow, internal link otomatis, redirect, log 404. |
 | `plugins/easykitas-autoupdate` | Konten segar otomatis: pantau berita visa/KITAS tiap 6 jam, ringkasan mingguan terbit sendiri (opsional ditulis Claude API). |
 
 ## Pasang - cara tercepat (1 file)
 
 1. WordPress admin → **Plugins → Add New → Upload Plugin** → pilih **`easykitas-installer.zip`** (ada di `dist/` atau di artifact CI GitHub) → **Install Now → Activate**.
-2. Selesai: tema + 3 plugin terpasang & aktif otomatis, 44 layanan terisi.
+2. Selesai: tema + 3 plugin terpasang & aktif otomatis, 72 layanan terisi.
 3. **Settings → EasyKitas** (isi WhatsApp/email/alamat) → **Settings → Permalinks → Save**. Plugin installer boleh dihapus.
 
 Cara manual per-ZIP ada di bawah.
@@ -23,7 +23,7 @@ Cara manual per-ZIP ada di bawah.
 1. `python scripts/build_zips.py` → hasil di folder `dist/`.
 2. WordPress admin → **Appearance → Themes → Add New → Upload** → `easykitas-theme.zip` → Activate.
 3. **Plugins → Add New → Upload** → pasang & aktifkan, **urut**: `easykitas-core.zip` → `easykitas-seo.zip` → `easykitas-autoupdate.zip`.
-   Saat `easykitas-core` aktif, otomatis: halaman Home/Services/About/FAQ/Contact/Insights dibuat, 44 layanan diisi,
+   Saat `easykitas-core` aktif, otomatis: halaman Home/Services/About/FAQ/Contact/Insights dibuat, 72 layanan diisi,
    template placeholder lama (lorem ipsum, harga SEO agency) di-*draft*-kan (bisa dikembalikan).
 4. **Settings → EasyKitas** → isi **WhatsApp, email, alamat** (dipakai header, footer, kontak, dan Schema).
 5. **Settings → Permalinks → Save** sekali (memastikan URL `/services/…` dan `/id/…` aktif).

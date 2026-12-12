@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Judul & deskripsi default per halaman statis. */
 function ek_seo_page_defaults( $slug, $lang ) {
-	$n = function_exists( 'ek_services' ) ? count( ek_services() ) : 44;
+	$n = function_exists( 'ek_services' ) ? count( ek_services() ) : 72;
 	$d = array(
 		'services'     => array(
 			'en' => array( 'All Indonesia Visa, KITAS & Business Services', "Browse $n services: entry visas, work / investor / family KITAS, KITAP, RPTKA, PT PMA, MERP, reporting and citizenship. Step-by-step guidance." ),
