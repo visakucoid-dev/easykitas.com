@@ -303,3 +303,12 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 .ek-hero-img{aspect-ratio:16/11;object-fit:cover;box-shadow:0 30px 60px rgba(15,27,45,.25)}
 .ek-persona img{aspect-ratio:4/3;object-fit:cover}
 .ek-figure img{aspect-ratio:16/9;object-fit:cover}
+
+/* Perbaikan mega-menu desktop: tanpa celah hover + jeda sebelum menutup */
+@media(min-width:861px){
+  .ek-nav>ul>li{display:flex;align-items:center;min-height:72px}
+  .ek-mega{display:block;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;
+    transition:opacity .18s ease .15s,transform .18s ease .15s,visibility 0s linear .35s}
+  .ek-mega::before{content:"";position:absolute;left:0;right:0;top:-40px;height:40px}
+  .has-mega:hover>.ek-mega,.has-mega:focus-within>.ek-mega,.has-mega.open>.ek-mega{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+}
