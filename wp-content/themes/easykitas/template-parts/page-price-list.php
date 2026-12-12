@@ -35,14 +35,17 @@ $ek_cur = 'id' === $ek_ln ? 1 : 0;
 					<div class="ek-prow" role="row">
 						<span class="ek-pname" role="cell"><?php
 							$ek_pl = function_exists( 'ek_search_service_for' ) ? ek_search_service_for( $it['name'] ) : '';
-							if ( $ek_pl && preg_match( '/^[CD]\d/i', $it['name'] ) ) {
+							if ( $ek_pl ) {
 								echo '<a href="' . esc_url( ek_service_url( $ek_pl ) ) . '">' . esc_html( ek_price_label( $it['name'], $ek_ln ) ) . '</a>';
 							} else {
 								echo esc_html( ek_price_label( $it['name'], $ek_ln ) );
 							}
+							if ( ! empty( $it['fee'] ) ) {
+								echo '<small class="ek-pfee">+ ' . esc_html( ek_usd( $it['fee'] ) ) . ' ' . esc_html( ek_tr( '/ year (DPKK levy, max 2 years), same for Regular and Express', '/ tahun (DPKK levy, maks. 2 tahun), sama untuk Regular dan Express' ) ) . '</small>';
+							}
 						?></span>
-						<span class="ek-pval" role="cell" data-label="Regular"><?php echo esc_html( ek_idr( $it['regular'] ) ); ?><?php echo $it['unit'] ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?><?php echo ! empty( $it['fee'] ) ? '<small class="ek-pfee">+ ' . esc_html( ek_usd( $it['fee'] ) ) . ' ' . esc_html( ek_tr( '/ year (DPKK levy, max 2 years)', '/ tahun (DPKK levy, maks. 2 tahun)' ) ) . '</small>' : ''; ?></span>
-						<span class="ek-pval<?php echo $it['express'] ? '' : ' is-none'; ?>" role="cell" data-label="Express"><?php echo $it['express'] ? esc_html( ek_idr( $it['express'] ) ) : esc_html( ek_tr( 'Not available', 'Tidak tersedia' ) ); ?><?php echo ( $it['express'] && $it['unit'] ) ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?><?php echo ( $it['express'] && ! empty( $it['fee'] ) ) ? '<small class="ek-pfee">+ ' . esc_html( ek_usd( $it['fee'] ) ) . ' ' . esc_html( ek_tr( '/ year (DPKK levy, max 2 years)', '/ tahun (DPKK levy, maks. 2 tahun)' ) ) . '</small>' : ''; ?></span>
+						<span class="ek-pval" role="cell" data-label="Regular"><?php echo esc_html( ek_idr( $it['regular'] ) ); ?><?php echo $it['unit'] ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?></span>
+						<span class="ek-pval<?php echo $it['express'] ? '' : ' is-none'; ?>" role="cell" data-label="Express"><?php echo $it['express'] ? esc_html( ek_idr( $it['express'] ) ) : esc_html( ek_tr( 'Not available', 'Tidak tersedia' ) ); ?><?php echo ( $it['express'] && $it['unit'] ) ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?></span>
 					</div>
 				<?php endforeach; ?>
 			</div>

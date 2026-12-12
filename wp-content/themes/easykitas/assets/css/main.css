@@ -377,7 +377,7 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 	.ek-calc-line-total{text-align:left;padding-bottom:0;align-self:center}
 	.ek-calc-rm{justify-self:end;padding:0}
 }
-.ek-pfee{display:block;font-weight:600;font-size:.78rem;color:var(--brand);margin-top:2px;white-space:nowrap}
+.ek-pfee{display:block;font-weight:600;font-size:.78rem;line-height:1.35;color:var(--brand);margin-top:3px;white-space:normal}
 .ek-calc-c3w{display:flex;gap:10px}
 .ek-calc-c3w .ek-calc-qty{width:84px}
 .ek-calc-feeline{margin-top:6px;font-size:.92rem}
