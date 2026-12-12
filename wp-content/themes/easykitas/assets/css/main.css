@@ -508,3 +508,8 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
   .ek-res-p{display:none}.ek-res-go{display:none}
 }
 .ek-search-sec [hidden]{display:none!important}
+/* kolom pencarian beranda: tetap di tengah, tidak terpengaruh gaya .ek-search lama */
+.ek-search-wrap .ek-search{max-width:none;width:100%;margin:0 auto}
+.ek-search-wrap .ek-search .ek-search-in{width:auto;flex:1;border:0;box-shadow:none;padding:19px 52px 19px 56px;border-radius:999px}
+.ek-search-wrap .ek-search .ek-search-in:focus{border:0;box-shadow:none}
+@media(max-width:640px){.ek-search-wrap .ek-search .ek-search-in{padding:16px 46px 16px 50px}}
