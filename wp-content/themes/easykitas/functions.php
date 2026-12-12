@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EK_THEME_VER', '1.0.0' );
+define( 'EK_THEME_VER', '1.0.5' );
 
 add_action(
 	'after_setup_theme',
@@ -48,8 +48,11 @@ add_action(
 			array(),
 			null
 		);
-		wp_enqueue_style( 'ek-main', get_theme_file_uri( 'assets/css/main.css' ), array( 'ek-fonts' ), EK_THEME_VER );
-		wp_enqueue_script( 'ek-main', get_theme_file_uri( 'assets/js/main.js' ), array(), EK_THEME_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		// Versi aset = waktu ubah file, supaya browser/cache otomatis memuat CSS/JS terbaru setiap tema diperbarui.
+		$css_v = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/css/main.css' ) );
+		$js_v  = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/main.js' ) );
+		wp_enqueue_style( 'ek-main', get_theme_file_uri( 'assets/css/main.css' ), array( 'ek-fonts' ), $css_v );
+		wp_enqueue_script( 'ek-main', get_theme_file_uri( 'assets/js/main.js' ), array(), $js_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 		// Bersihkan CSS bawaan WP / Elementor lama yang tidak dipakai tema ini.
 		wp_dequeue_style( 'wp-block-library' );
