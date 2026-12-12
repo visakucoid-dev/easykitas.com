@@ -38,6 +38,14 @@ function ek_seo_page_defaults( $slug, $lang ) {
 			'en' => array( 'Visa & KITAS Cost Calculator - Estimate Your Total', 'Choose your visa or KITAS services, Regular or Express, and the number of people - get an instant estimate of your total cost in Rupiah.' ),
 			'id' => array( 'Kalkulator Biaya Visa & KITAS - Hitung Total Biaya', 'Pilih layanan visa atau KITAS, Regular atau Express, dan jumlah orang - dapatkan perkiraan total biaya dalam Rupiah seketika.' ),
 		),
+		'privacy-policy' => array(
+			'en' => array( 'Privacy Policy', 'How EasyKitas collects, uses and protects the personal data you share when you ask about Indonesian visas, KITAS and related services.' ),
+			'id' => array( 'Kebijakan Privasi', 'Cara EasyKitas mengumpulkan, menggunakan, dan melindungi data pribadi yang Anda berikan saat bertanya tentang visa, KITAS, dan layanan terkait.' ),
+		),
+		'terms'        => array(
+			'en' => array( 'Terms of Service', 'The terms that apply when you use the EasyKitas website and our visa, KITAS and document assistance services.' ),
+			'id' => array( 'Syarat & Ketentuan', 'Syarat yang berlaku saat Anda memakai situs EasyKitas dan layanan bantuan visa, KITAS, dan dokumen kami.' ),
+		),
 		'blog'         => array(
 			'en' => array( 'Indonesia Visa & KITAS News and Guides', 'Latest updates and practical guides on Indonesian visas, KITAS, immigration rules and doing business in Indonesia.' ),
 			'id' => array( 'Berita & Panduan Visa dan KITAS Indonesia', 'Kabar terbaru dan panduan praktis tentang visa, KITAS, aturan imigrasi, dan berbisnis di Indonesia.' ),
