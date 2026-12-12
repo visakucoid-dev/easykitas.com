@@ -63,7 +63,7 @@ function ek_settings_page() {
 		'maps_url'   => 'Google Maps / Business Profile URL',
 		'lat'        => 'Latitude',
 		'lng'        => 'Longitude',
-		'price_markup' => 'Price markup added to every service price, in IDR (digits only, e.g. 800000)',
+		'price_markup' => 'Price markup added to every service price, in IDR (digits only, e.g. 1000000)',
 		'work_fee_usd' => 'DPKK levy for Work KITAS, USD per year per worker, max 2 years (digits only, e.g. 1200)',
 	);
 	echo '<div class="wrap"><h1>EasyKitas - Business Settings</h1>';

@@ -96,7 +96,7 @@ function ek_defaults() {
 		'maps_url'   => '',
 		'lat'        => '',
 		'lng'        => '',
-		'price_markup' => '800000',
+		'price_markup' => '1000000',
 		'work_fee_usd' => '1200',
 	);
 }

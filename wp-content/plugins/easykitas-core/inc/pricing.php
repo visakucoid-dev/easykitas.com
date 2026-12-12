@@ -3,7 +3,7 @@
  * Daftar harga + data kalkulator biaya.
  *
  * Sumber: data/prices.txt (harga dasar pricelist). Saat ditampilkan, ditambah markup tetap
- * (Pengaturan -> EasyKitas -> "Price markup", default Rp 800.000), kecuali tarif per satuan.
+ * (Pengaturan -> EasyKitas -> "Price markup", default Rp 1.000.000), kecuali tarif per satuan.
  * Format baris: Kategori | Layanan | Regular | Express ("-" bila tidak ada). "!Nama" = on request.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Markup tetap per layanan (IDR). */
 function ek_price_markup() {
-	$v = ek_opt( 'price_markup', '800000' );
+	$v = ek_opt( 'price_markup', '1000000' );
 	$v = (int) preg_replace( '/\D+/', '', (string) $v );
 	return max( 0, $v );
 }
