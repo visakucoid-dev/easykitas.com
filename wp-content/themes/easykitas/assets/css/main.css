@@ -458,3 +458,6 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 @media(max-width:860px){
   .ek-hero-art::before{left:50%;width:min(96cqw,422px);height:calc(min(100cqw,440px) * .177);bottom:calc(46px - min(100cqw,440px) * .0154);transform:translateX(-50%)}
 }
+
+/* jarak tombol di bawah grid supaya tidak menempel ke kartu */
+.ek-wrap>div+p.center{margin-top:48px}
