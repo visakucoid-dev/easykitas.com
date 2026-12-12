@@ -48,7 +48,7 @@ defined( 'ABSPATH' ) || exit;
 			<path d="M308 176 q-30 4 -44 26" fill="none" stroke="#6c9fe0" stroke-width="19" stroke-linecap="round"/>
 			<circle cx="262" cy="205" r="8.500" fill="url(#ekSkinB)"/>
 			<g transform="rotate(-10 252 200)">
-				<rect x="238" y="180" width="25" height="34" rx="4" fill="#0F2A55"/>
+				<rect x="238" y="180" width="25" height="34" rx="4" fill="#E02B2B" stroke="#FFD9D2" stroke-width="1.600"/>
 				<circle cx="250.500" cy="196" r="6" fill="none" stroke="#e0b64a" stroke-width="1.800"/>
 				<rect x="244" y="206" width="14" height="2.500" rx="1.200" fill="#e0b64a"/>
 			</g>
