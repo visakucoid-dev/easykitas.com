@@ -72,6 +72,7 @@ function ek_primary_nav() {
 	return array(
 		array( ek_tr( 'Services', 'Layanan' ), ek_services_url(), 'services' ),
 		array( ek_tr( 'How it works', 'Cara kerja' ), ek_page_url( 'how-it-works' ), 'how-it-works' ),
+		array( ek_tr( 'Pricing', 'Harga' ), ek_page_url( 'price-list' ), 'price-list' ),
 		array( ek_tr( 'About', 'Tentang' ), ek_page_url( 'about' ), 'about' ),
 		array( 'FAQ', ek_page_url( 'faq' ), 'faq' ),
 		array( ek_tr( 'Insights', 'Wawasan' ), get_permalink( (int) get_option( 'page_for_posts' ) ), 'blog' ),

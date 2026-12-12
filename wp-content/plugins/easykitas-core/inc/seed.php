@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Slug halaman yang dirender oleh tema EasyKitas (bukan Elementor). */
 function ek_managed_page_slugs() {
-	return array( 'home', 'services', 'how-it-works', 'about', 'faq', 'contact', 'blog', 'privacy-policy', 'terms' );
+	return array( 'home', 'services', 'how-it-works', 'about', 'faq', 'contact', 'blog', 'privacy-policy', 'terms', 'price-list', 'cost-calculator' );
 }
 
 /**
@@ -42,6 +42,8 @@ function ek_seed_pages() {
 		'faq'            => array( 'Visa & KITAS FAQ', '' ),
 		'contact'        => array( 'Contact', '' ),
 		'blog'           => array( 'Insights', '' ),
+		'price-list'     => array( 'Price List', '' ),
+		'cost-calculator' => array( 'Cost Calculator', '' ),
 		'privacy-policy' => array( 'Privacy Policy', ek_legal_text( 'privacy' ) ),
 		'terms'          => array( 'Terms of Service', ek_legal_text( 'terms' ) ),
 	);

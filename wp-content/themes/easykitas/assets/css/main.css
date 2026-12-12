@@ -329,3 +329,51 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 .ek-net-logo b{font-weight:800;color:var(--brand)}
 @media(max-width:860px){.ek-net-in{grid-template-columns:minmax(0,1fr);gap:12px}.ek-net-stage{height:470px}.ek-net{padding:40px 0 24px}}
 @media(prefers-reduced-motion:reduce){.ek-net #ek-net-3d{transition:none}}
+
+/* Daftar harga & kalkulator biaya */
+.ek-pricejump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.ek-pricejump a{padding:8px 14px;border-radius:999px;background:var(--ivory);border:1px solid #f0e4da;font-weight:600;font-size:.88rem;color:var(--ink)}
+.ek-pricejump a:hover{border-color:var(--brand);color:var(--brand)}
+.ek-ptable{border:1px solid #efe3d8;border-radius:18px;overflow:hidden;background:#fff;margin:0 0 8px}
+.ek-prow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px 18px;border-top:1px solid #f4ece4;align-items:center}
+.ek-prow:first-child{border-top:0}
+.ek-phead{background:var(--ivory);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.ek-pname{font-weight:600;color:var(--ink)}
+.ek-pval{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.ek-pval em{font-style:normal;font-weight:500;color:#6b7280;margin-left:4px;font-size:.8rem}
+.ek-pval.is-none{font-weight:500;color:#9aa0aa}
+.ek-onreq{list-style:none;padding:0;margin:12px 0 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ek-onreq li{display:flex;gap:8px;align-items:center;padding:12px 14px;border:1px solid #efe3d8;border-radius:14px;background:#fff}
+.ek-onreq svg{color:var(--brand);flex:none}
+.ek-pterms{padding-left:1.2em;margin:10px 0 18px}.ek-pterms li{margin-bottom:.45em}
+@media (max-width:640px){
+	.ek-phead{display:none}
+	.ek-prow{grid-template-columns:1fr 1fr;gap:6px 12px}
+	.ek-pname{grid-column:1/-1}
+	.ek-pval:before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:#9aa0aa}
+}
+.ek-calc{background:#fff;border:1px solid #efe3d8;border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(15,27,45,.06);margin:0 0 28px}
+.ek-calc-line{display:grid;grid-template-columns:minmax(0,2.2fr) auto 110px minmax(110px,auto) 28px;gap:12px;align-items:end;padding:14px 0;border-top:1px solid #f4ece4}
+.ek-calc-line:first-child{border-top:0;padding-top:0}
+.ek-calc-sel,.ek-calc-qty{width:100%;padding:12px 12px;border:1px solid #e6d9cd;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.ek-calc-c3{display:grid;gap:4px;font-size:.75rem;font-weight:600;color:#6b7280}
+.ek-calc-speed{display:flex;border:1px solid #e6d9cd;border-radius:12px;overflow:hidden}
+.ek-sp{padding:12px 14px;border:0;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.ek-sp.on{background:var(--brand);color:#fff}
+.ek-sp:disabled{opacity:.4;cursor:not-allowed}
+.ek-calc-line-total{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;padding-bottom:12px}
+.ek-calc-rm{border:0;background:transparent;font-size:1.5rem;line-height:1;color:#9aa0aa;cursor:pointer;padding:0 0 10px}
+.ek-calc-rm:hover{color:var(--brand)}
+.ek-calc-add{margin-top:6px}
+.ek-calc-sum{margin-top:18px;padding-top:18px;border-top:2px dashed #efe3d8}
+.ek-calc-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:1.05rem}
+.ek-calc-total b{font-family:var(--f-disp);font-size:2rem;color:var(--ink)}
+.ek-calc-cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.ek-calc-empty{color:#6b7280;margin:0}
+@media (max-width:760px){
+	.ek-calc-line{grid-template-columns:1fr 1fr;gap:10px}
+	.ek-calc-c1{grid-column:1/-1}
+	.ek-calc-c2{grid-column:1/-1}
+	.ek-calc-line-total{text-align:left;padding-bottom:0;align-self:center}
+	.ek-calc-rm{justify-self:end;padding:0}
+}

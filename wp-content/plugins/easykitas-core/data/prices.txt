@@ -1,0 +1,86 @@
+# Format: Category | Service | Regular (IDR) | Express (IDR, "-" if unavailable)
+# Base prices from the shared 2026-2027 pricelist. EasyKitas adds a fixed markup (Settings -> EasyKitas -> "Price markup") when displaying.
+# Lines starting with # are ignored. Prices: digits only. "!Name" = on-request service (quote only).
+Working KITAS | E23 – Work KITAS | 14900000 | 20500000
+Working KITAS | E25A – Commissioner KITAS | 17900000 | 22500000
+Working KITAS | E25B – Director KITAS | 17900000 | 22500000
+Working KITAS | E26 – Maritime KITAS | 16500000 | 23500000
+Working KITAS | E27 – Religious KITAS | 14900000 | 20500000
+Working KITAS | E29 – Research KITAS | 14900000 | 20500000
+Investor KITAS & Golden Visa | E28A – Investor KITAS | 17500000 | 21500000
+Investor KITAS & Golden Visa | E28B–G – Golden Visa / investasi khusus | 28500000 | 32500000
+Student KITAS | E30A – School KITAS | 14900000 | 17500000
+Student KITAS | E30B – University KITAS | 14900000 | 16500000
+Repatriation KITAS | E32A – Ex-WNI 5 tahun | 21000000 | 45500000
+Repatriation KITAS | E32B – Keturunan Ex-WNI | 15000000 | 18500000
+Repatriation KITAS | E32C – Ex-WNI 2 tahun | 18500000 | 22500000
+Repatriation KITAS | E32D – Ex-WNI 1 tahun | 15500000 | 18500000
+Retirement, Second Home & Remote Worker | E33 – Second Home | 24000000 | 28000000
+Retirement, Second Home & Remote Worker | E33E – Silver Hair 5 tahun | 21000000 | 35500000
+Retirement, Second Home & Remote Worker | E33F – Retirement 1 tahun | 24900000 | 28500000
+Retirement, Second Home & Remote Worker | E33G – Remote Worker 1 tahun | 15900000 | 19500000
+Family KITAS | E31A – Suami/istri WNI | 15000000 | 18500000
+Family KITAS | E31B – Pasangan pemegang ITAS/ITAP | 14500000 | 18500000
+Family KITAS | E31C/D – Anak perkawinan campuran | 13500000 | 15500000
+Family KITAS | E31E/F – KITAS anak | 13500000 | 15500000
+Family KITAS | E31G/H – KITAS orang tua | 13500000 | 14500000
+Visa Single Entry | C1 – Tourist | 3500000 | 4000000
+Visa Single Entry | C2 – Business | 4500000 | 5500000
+Visa Single Entry | C3 – Medical | 4500000 | 6000000
+Visa Single Entry | C4 – Government | 4500000 | 7000000
+Visa Single Entry | C5 – Journalism | 4500000 | 6000000
+Visa Single Entry | C6 – Social | 4500000 | 6000000
+Visa Single Entry | C7 – Art & Music | 5500000 | 7000000
+Visa Single Entry | C8 – Sports | 4500000 | 8000000
+Visa Single Entry | C9 – Short Course | 4500000 | 6000000
+Visa Single Entry | C10 – Speaker | 4500000 | 6000000
+Visa Single Entry | C11 – Product Promotion | 5500000 | 7000000
+Visa Single Entry | C12 – Pre-Investment | 4500000 | 8000000
+Visa Single Entry | C13 – Joining a Vessel | 4500000 | 8000000
+Visa Single Entry | C14 – Film Production | 5500000 | 8500000
+Visa Single Entry | C15 – Emergency Response | 6500000 | 8500000
+Visa Single Entry | C16 – Industrial Technology Training | 5500000 | 8500000
+Visa Single Entry | C17 – Audit, Quality Control & Inspection | 6500000 | 8500000
+Visa Single Entry | C18 – Work Trial | 5500000 | 8500000
+Visa Single Entry | C19 – After Sales Service | 5500000 | 8500000
+Visa Single Entry | C20 – Machinery Installation & Repair | 6500000 | 8500000
+Visa Single Entry | C21 – Judicial Proceedings | 6500000 | 8500000
+Visa Single Entry | C22 – Internship | 6500000 | 8500000
+Visa Single Entry | C22A – Academic Internship | 6500000 | 8500000
+Visa Single Entry | C22B – Company Internship | 6500000 | 8500000
+Visa Multiple Entry | D1 – Tourist | 7500000 | 9500000
+Visa Multiple Entry | D2 – Business | 7500000 | 9500000
+Visa Multiple Entry | D3 – Medical | 7000000 | 10000000
+Visa Multiple Entry | D4 – Government | 7000000 | 10000000
+Visa Multiple Entry | D7 – Art & Culture | 7000000 | 10000000
+Visa Multiple Entry | D8 – Sports | 7000000 | 10000000
+Visa Multiple Entry | D12 – Pre-Investment | 10500000 | 12500000
+Visa China | L – Tourist Visa (WNI) | 3500000 | 4500000
+Visa China | M – Business Visa (WNI) | 4500000 | 5500000
+Visa China | L – Tourist Visa (WNA in Indonesia) | 5000000 | 6000000
+Visa China | M – Business Visa (WNA in Indonesia) | 6500000 | 7500000
+Layanan Imigrasi | eVOA | 1000000 | 2000000
+Layanan Imigrasi | VOA Extension | 1500000 | 2500000
+Layanan Imigrasi | Mutasi Sponsor/Data/Alamat/Paspor | 4500000 | 6500000
+Layanan Imigrasi | Bridging Visa | 3000000 | 4000000
+Layanan Imigrasi | EPO – Exit Permit Only | 1500000 | 2000000
+Layanan Imigrasi | ERP | 1500000 | 2000000
+Layanan Imigrasi | Alih Status Kitas / Visa | 3000000 | 4000000
+Layanan Imigrasi | Alih Status Sponsor | 3500000 | 5500000
+Layanan Perusahaan | WLKP | 3500000 | 4000000
+Layanan Perusahaan | BPJS Tk (ketenagakerjaan) | 3500000 | 4500000
+Layanan Perusahaan | BPJS Kesehatan WNA | 2500000 | 3500000
+Layanan Perusahaan | Terjemahan Tersumpah per-Halaman | 500000 | 850000
+Layanan Perusahaan | Akun Molina | 1500000 | 2000000
+Layanan Perusahaan | Akun TKA Online | 1500000 | 2000000
+Layanan Perusahaan | Akun Silaporlagi | 2000000 | 3000000
+Layanan Perusahaan | SKTT | 2500000 | -
+# Layanan "On Request" (tanpa harga, hanya penawaran): satu per baris
+!RPTKA baru/perpanjangan
+!Notifikasi Pengesahan/IMTA
+!Perubahan/rangkap jabatan TKA
+!Alih status ITK ke ITAS dan ITAS ke ITAP
+!KITAP baru/perpanjangan
+!Pendirian PT PMA
+!Apostille & legalisasi
+!Corporate Immigration Management

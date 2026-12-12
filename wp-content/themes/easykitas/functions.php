@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EK_THEME_VER', '1.0.8' );
+define( 'EK_THEME_VER', '1.0.9' );
 
 add_action(
 	'after_setup_theme',
@@ -58,6 +58,12 @@ add_action(
 		if ( is_front_page() ) {
 			$net_v = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/network.js' ) );
 			wp_enqueue_script( 'ek-net', get_theme_file_uri( 'assets/js/network.js' ), array(), $net_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+
+		// Kalkulator biaya - hanya di halamannya.
+		if ( is_page( 'cost-calculator' ) ) {
+			$calc_v = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/calc.js' ) );
+			wp_enqueue_script( 'ek-calc', get_theme_file_uri( 'assets/js/calc.js' ), array(), $calc_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}
 
 		// Bersihkan CSS bawaan WP / Elementor lama yang tidak dipakai tema ini.

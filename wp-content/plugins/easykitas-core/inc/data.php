@@ -96,6 +96,7 @@ function ek_defaults() {
 		'maps_url'   => '',
 		'lat'        => '',
 		'lng'        => '',
+		'price_markup' => '800000',
 	);
 }
 

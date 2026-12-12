@@ -30,6 +30,14 @@ function ek_seo_page_defaults( $slug, $lang ) {
 			'en' => array( 'Indonesia Visa & KITAS FAQ - Your Questions Answered', 'Answers to the most common questions about Indonesian visas, KITAS, KITAP, RPTKA, MERP, renewals, penalties and company set-up.' ),
 			'id' => array( 'FAQ Visa & KITAS Indonesia - Pertanyaan Umum', 'Jawaban atas pertanyaan umum tentang visa Indonesia, KITAS, KITAP, RPTKA, MERP, perpanjangan, sanksi, dan pendirian perusahaan.' ),
 		),
+		'price-list'   => array(
+			'en' => array( 'Indonesia Visa & KITAS Price List - Regular & Express', 'Transparent prices for every Indonesian visa, KITAS and immigration service, with Regular and Express options. Fees, PNBP and timelines explained.' ),
+			'id' => array( 'Daftar Harga Visa & KITAS Indonesia - Regular & Express', 'Harga transparan untuk semua visa, KITAS, dan layanan imigrasi Indonesia, pilihan Regular dan Express. Biaya, PNBP, dan estimasi waktu dijelaskan.' ),
+		),
+		'cost-calculator' => array(
+			'en' => array( 'Visa & KITAS Cost Calculator - Estimate Your Total', 'Choose your visa or KITAS services, Regular or Express, and the number of people - get an instant estimate of your total cost in Rupiah.' ),
+			'id' => array( 'Kalkulator Biaya Visa & KITAS - Hitung Total Biaya', 'Pilih layanan visa atau KITAS, Regular atau Express, dan jumlah orang - dapatkan perkiraan total biaya dalam Rupiah seketika.' ),
+		),
 		'blog'         => array(
 			'en' => array( 'Indonesia Visa & KITAS News and Guides', 'Latest updates and practical guides on Indonesian visas, KITAS, immigration rules and doing business in Indonesia.' ),
 			'id' => array( 'Berita & Panduan Visa dan KITAS Indonesia', 'Kabar terbaru dan panduan praktis tentang visa, KITAS, aturan imigrasi, dan berbisnis di Indonesia.' ),

@@ -163,7 +163,7 @@ function ek_seo_llms_txt( $full ) {
 		$o .= "\n";
 	}
 	$o .= "## Other pages\n";
-	foreach ( array( 'how-it-works', 'about', 'faq', 'contact', 'blog' ) as $slug ) {
+	foreach ( array( 'price-list', 'cost-calculator', 'how-it-works', 'about', 'faq', 'contact', 'blog' ) as $slug ) {
 		$o .= '- ' . ucfirst( str_replace( '-', ' ', $slug ) ) . ': ' . ek_page_url( $slug, 'en' ) . "\n";
 	}
 	return $o;

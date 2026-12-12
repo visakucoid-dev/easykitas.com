@@ -23,6 +23,8 @@ function ek_page_slug_map() {
 		'how-it-works'   => 'cara-kerja',
 		'privacy-policy' => 'kebijakan-privasi',
 		'terms'          => 'syarat-ketentuan',
+		'price-list'     => 'daftar-harga',
+		'cost-calculator' => 'kalkulator-biaya',
 	);
 }
 

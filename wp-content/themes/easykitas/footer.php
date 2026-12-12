@@ -43,6 +43,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<ul>
 				<li><a href="<?php echo esc_url( ek_services_url() ); ?>"><?php ek_e( 'All services', 'Semua layanan' ); ?></a></li>
 				<li><a href="<?php echo esc_url( ek_page_url( 'how-it-works' ) ); ?>"><?php ek_e( 'How it works', 'Cara kerja' ); ?></a></li>
+				<li><a href="<?php echo esc_url( ek_page_url( 'price-list' ) ); ?>"><?php ek_e( 'Price list', 'Daftar harga' ); ?></a></li>
+				<li><a href="<?php echo esc_url( ek_page_url( 'cost-calculator' ) ); ?>"><?php ek_e( 'Cost calculator', 'Kalkulator biaya' ); ?></a></li>
 				<li><a href="<?php echo esc_url( ek_page_url( 'about' ) ); ?>"><?php ek_e( 'About us', 'Tentang kami' ); ?></a></li>
 				<li><a href="<?php echo esc_url( ek_page_url( 'faq' ) ); ?>">FAQ</a></li>
 				<li><a href="<?php echo esc_url( get_permalink( (int) get_option( 'page_for_posts' ) ) ); ?>"><?php ek_e( 'Insights', 'Wawasan' ); ?></a></li>
