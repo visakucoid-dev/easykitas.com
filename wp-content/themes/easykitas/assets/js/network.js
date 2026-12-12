@@ -116,15 +116,67 @@
 		function M(c) { return new T.MeshLambertMaterial({ color: c }); }
 		function box(w, h, d, mat, x, y, z) { var m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; }
 
-		/* platform */
+		/* pulau Bali + lautan */
 		var decals = [];
 		function disc(r0, r1, color, op, y) {
 			var m = new T.Mesh(r0 ? new T.RingGeometry(r0, r1, 72) : new T.CircleGeometry(r1, 72), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false }));
 			m.rotation.x = -Math.PI / 2; m.position.y = y; scene.add(m); return m;
 		}
-		disc(0, 5.2, TEAL, .08, .004);
-		[[2.2, 2.36], [3.2, 3.36], [4.2, 4.36]].forEach(function (r, i) { var m = disc(r[0], r[1], 0x1c2f4d, .38, .008 + i * .001); m.userData = { base: .38, i: i }; decals.push(m); });
-		disc(0, 1.3, 0xffffff, 1, .02); disc(1.3, 1.56, 0x0F1B2D, 1, .022);
+		/* lon/lat -> bidang adegan (utara = atas layar, timur = kanan layar); pusat = Bali tengah (tiang logo) */
+		var K = 9.7, SQ = Math.SQRT1_2;
+		function ll(lon, lat) { var e = (lon - 115.07) * K, n = (lat + 8.45) * K; return [SQ * (e - n), -SQ * (e + n)]; }
+		var BALI = [[114.43, -8.17], [114.55, -8.14], [114.68, -8.14], [114.82, -8.17], [114.95, -8.16], [115.05, -8.13], [115.15, -8.12], [115.25, -8.14], [115.35, -8.15], [115.47, -8.20], [115.57, -8.23], [115.65, -8.28], [115.70, -8.36], [115.71, -8.45],
+			[115.65, -8.49], [115.58, -8.50], [115.53, -8.53], [115.44, -8.57], [115.36, -8.63], [115.28, -8.69], [115.24, -8.74], [115.25, -8.79], [115.20, -8.82], [115.13, -8.84], [115.08, -8.84],
+			[115.12, -8.79], [115.15, -8.76], [115.15, -8.70], [115.13, -8.65], [115.09, -8.61], [115.00, -8.57], [114.91, -8.52], [114.84, -8.46], [114.76, -8.40], [114.64, -8.37], [114.55, -8.33], [114.47, -8.27]].map(function (q) { return ll(q[0], q[1]); });
+		var PENIDA = [[115.45, -8.72], [115.52, -8.69], [115.60, -8.70], [115.63, -8.74], [115.58, -8.78], [115.50, -8.77]].map(function (q) { return ll(q[0], q[1]); });
+		function inPoly(poly, x, z) { var c = false, i, j, a, b; for (i = 0, j = poly.length - 1; i < poly.length; j = i++) { a = poly[i]; b = poly[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+		function coastNear(x, z) { // titik pantai Bali terdekat
+			var best = 1e9, bx = 0, bz = 0, i, a, b, dx, dz, t, px, pz, d;
+			for (i = 0; i < BALI.length; i++) {
+				a = BALI[i]; b = BALI[(i + 1) % BALI.length]; dx = b[0] - a[0]; dz = b[1] - a[1];
+				t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); px = a[0] + dx * t; pz = a[1] + dz * t; d = (px - x) * (px - x) + (pz - z) * (pz - z);
+				if (d < best) { best = d; bx = px; bz = pz; }
+			}
+			return new T.Vector3(bx * .97, 0, bz * .97);
+		}
+		function slab(poly, sc, depth, mats, y) {
+			var sh = new T.Shape(); poly.forEach(function (q, i) { var x = q[0] * sc, yy = -q[1] * sc; if (i) sh.lineTo(x, yy); else sh.moveTo(x, yy); });
+			var g = new T.ExtrudeGeometry(sh, { depth: depth, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+			var m = new T.Mesh(g, mats); m.position.y = y; scene.add(m); return m;
+		}
+		/* lautan: bidang besar berujung memudar + garis ombak yang berkedip */
+		var OCR = 20, oc = document.createElement('canvas'); oc.width = oc.height = 256;
+		(function () { var x = oc.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(96,180,224,.9)'); gr.addColorStop(.55, 'rgba(126,198,232,.78)'); gr.addColorStop(1, 'rgba(165,218,242,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); })();
+		var ocean = new T.Mesh(new T.PlaneGeometry(OCR * 2, OCR * 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(oc), transparent: true, depthWrite: false }));
+		ocean.rotation.x = -Math.PI / 2; ocean.position.y = -.02; scene.add(ocean);
+		slab(BALI, 1.13, .012, new T.MeshBasicMaterial({ color: 0xeaf7fc, transparent: true, opacity: .85, depthWrite: false }), -.014);
+		slab(PENIDA, 1.18, .012, new T.MeshBasicMaterial({ color: 0xeaf7fc, transparent: true, opacity: .85, depthWrite: false }), -.014);
+		var landTop = M(0xa3d49a), landSide = M(0xd9c79a);
+		slab(BALI, 1, .3, [landTop, landSide], -.3); slab(PENIDA, 1, .3, [landTop, landSide], -.3);
+		/* gunung berapi: Batur, Agung, Batukaru */
+		var CONES = [[115.38, -8.24, .62, 1.15], [115.51, -8.34, .78, 1.6], [115.09, -8.34, .55, .95]].map(function (c) {
+			var xz = ll(c[0], c[1]), m = new T.Mesh(new T.ConeGeometry(c[2] * 1.45, c[3] * 1.35, 9), M(0x7fb57a)); m.position.set(xz[0], c[3] * .675, xz[1]); scene.add(m);
+			var cap = new T.Mesh(new T.ConeGeometry(c[2] * .45, c[3] * .4, 9), M(0xf3f1ea)); cap.position.set(xz[0], c[3] * 1.13, xz[1]); scene.add(cap);
+			return { x: xz[0], z: xz[1], r: c[2] * 1.45 };
+		});
+		var WAVES = [], waveMesh = new T.InstancedMesh(new T.BoxGeometry(.9, .02, .06), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75, depthWrite: false }), 170), wd = new T.Object3D();
+		(function () {
+			var n = 0, tries = 0, x, z;
+			while (n < 170 && tries++ < 2000) {
+				x = (Math.random() * 2 - 1) * (OCR - 1.5); z = (Math.random() * 2 - 1) * (OCR - 1.5);
+				if (x * x + z * z > (OCR - 1.5) * (OCR - 1.5) || inPoly(BALI, x / 1.2, z / 1.2) || inPoly(PENIDA, x / 1.25, z / 1.25)) continue;
+				WAVES.push({ x: x, z: z, ph: Math.random() * 6.3, sp: .6 + Math.random() * .8 }); n++;
+			}
+			waveMesh.count = WAVES.length; waveMesh.frustumCulled = false; scene.add(waveMesh);
+		})();
+		function stepWaves() {
+			for (var i = 0; i < WAVES.length; i++) {
+				var w = WAVES[i], k = .55 + .45 * Math.sin(time * w.sp + w.ph);
+				wd.position.set(w.x, -.005, w.z); wd.rotation.y = Math.PI / 4; wd.scale.set(k, 1, 1); wd.updateMatrix(); waveMesh.setMatrixAt(i, wd.matrix);
+			}
+			waveMesh.instanceMatrix.needsUpdate = true;
+		}
+		disc(0, .7, 0xffffff, 1, .02); disc(.7, .92, 0x0F1B2D, 1, .022);
 		var ripple = disc(.96, 1, TEAL, .5, .03);
 		var shock = disc(.96, 1, 0xff512f, 0, .035);
 		var poleMat = new T.MeshBasicMaterial({ color: 0x0F1B2D }), poleGeo = new T.CylinderGeometry(.04, .04, 1, 8); poleGeo.translate(0, .5, 0);
@@ -133,13 +185,8 @@
 		var pulse = new T.Mesh(new T.SphereGeometry(.1, 10, 8), new T.MeshBasicMaterial({ color: 0xEE4B2B })); scene.add(pulse);
 		resize();
 
-		/* batang grafik */
-		var barGeo = new T.BoxGeometry(.5, 1, .5); barGeo.translate(0, .5, 0);
-		var base = [.7, 1.1, 1.5, 2.0, 2.6, 3.3], shades = [0xffdccd, 0xffb89c, 0xff9770, 0xEE4B2B, 0xC93A1E, 0x1c2f4d];
-		var bars = base.map(function (b, i) {
-			var m = new T.Mesh(barGeo, M(shades[i])), s = .62 * (i - 2.5);
-			m.position.set(-3.7 + s, 0, 3.7 - s); m.scale.y = .01; scene.add(m); return { m: m, base: b, h: .01 };
-		});
+		/* (grafik batang dihapus) */
+		var bars = [];
 
 		/* orang */
 		var bodyGeo = new T.CylinderGeometry(.15, .21, .56, 8); bodyGeo.translate(0, .42, 0);
@@ -172,12 +219,14 @@
 		}
 		function ad(a, b) { return Math.atan2(Math.sin(a - b), Math.cos(a - b)); }
 		function slot() {
-			for (var k = 0; k < 16; k++) {
-				var a = Math.random() * Math.PI * 2; if (Math.abs(ad(a, BARDIR)) < .95) continue;
-				var r = pick(RING) + (Math.random() - .5) * .28, v = new T.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r);
-				if (people.every(function (p) { return p.target.distanceTo(v) > .4; })) return v;
+			for (var k = 0; k < 70; k++) {
+				var x = -7.5 + Math.random() * 15, z = -7.5 + Math.random() * 15;
+				if (!inPoly(BALI, x, z) || x * x + z * z < 2.6) continue;
+				if (CONES.some(function (c) { return (x - c.x) * (x - c.x) + (z - c.z) * (z - c.z) < 2.2; })) continue;
+				var v = new T.Vector3(x, 0, z);
+				if (people.every(function (p) { return p.target.distanceTo(v) > .38; })) return v;
 			}
-			return new T.Vector3(Math.cos(1) * 2.28, 0, Math.sin(1) * 2.28);
+			var f = ll(115.14, -8.62); return new T.Vector3(f[0], 0, f[1]);
 		}
 
 		/* lapak jual beli */
@@ -198,7 +247,7 @@
 			var top = new T.Vector3(x, 1.0, z).addScaledVector(toC, .25);
 			stalls.push({ g: g, front: front, top: top, seller: seller, pos: new T.Vector3(x, 0, z) });
 		}
-		makeStall(4.6, -4.6); makeStall(5.8, 1.5);
+		var st1 = ll(115.15, -8.70), st2 = ll(115.27, -8.51); makeStall(st1[0], st1[1]); makeStall(st2[0], st2[1]);
 
 		/* koin & barang melayang (jual beli) */
 		var coinGeo = new T.CylinderGeometry(.09, .09, .025, 12), coinMat = new T.MeshLambertMaterial({ color: 0xf5c451, emissive: 0x6a4a00 }), goodsGeo = new T.BoxGeometry(.16, .16, .16), items = [];
@@ -228,10 +277,8 @@
 			var pos;
 			if (at) pos = at.clone();
 			else {
-				var a, fromLeft = Math.random() < .42; // sebagian besar tambahan datang dari kiri
-				if (fromLeft) a = BARDIR + (Math.random() - .5) * 1.7;
-				else do { a = Math.random() * Math.PI * 2; } while (Math.abs(ad(a, BARDIR)) < .85);
-				pos = edgePos(a).multiplyScalar(1 + Math.random() * .05);
+				var ei = Math.floor(Math.random() * BALI.length), ea = BALI[ei], eb = BALI[(ei + 1) % BALI.length], et = Math.random(); // tiba dari pantai
+				pos = new T.Vector3((ea[0] + (eb[0] - ea[0]) * et) * .97, 0, (ea[1] + (eb[1] - ea[1]) * et) * .97);
 			}
 			var g = new T.Object3D(), biz = Math.random() < .45, bc = new T.Color(biz ? pick(suits) : pick(coats));
 			g.position.copy(pos);
@@ -239,26 +286,17 @@
 			people.push({ g: g, biz: biz, col: bc.clone(), hc: new T.Color(pick(skins)), state: 'walk', target: slot(), wp: stall ? stall.front.clone().add(new T.Vector3((Math.random() - .5) * .7, 0, (Math.random() - .5) * .7)) : null, stall: stall, tt: 0, did: 0, speed: (1.3 + Math.random() * .7) * Math.max(1, pos.length() / 22), ph: Math.random() * 10, from: bc.clone(), to: new T.Color(pick(FANS)), k: 0, age: 0, pop: 0, panic: 0 });
 		}
 
-		/* orang menghindari batang grafik (datang dari kiri) */
-		var BA = new T.Vector3(-5.25, 0, 5.25), BB = new T.Vector3(-2.15, 0, 2.15), bseg = new T.Vector3().subVectors(BB, BA), bl2 = bseg.lengthSq(), bq = new T.Vector3();
+		/* orang menghindari gunung */
 		function avoidBars(v) {
-			var t = Math.max(0, Math.min(1, ((v.x - BA.x) * bseg.x + (v.z - BA.z) * bseg.z) / bl2));
-			bq.set(BA.x + bseg.x * t, 0, BA.z + bseg.z * t);
-			var dx = v.x - bq.x, dz = v.z - bq.z, d = Math.sqrt(dx * dx + dz * dz);
-			if (d < .85) { if (d < .001) { dx = -.7; dz = -.7; d = 1; } v.x = bq.x + dx / d * .85; v.z = bq.z + dz / d * .85; }
+			CONES.forEach(function (c) {
+				var dx = v.x - c.x, dz = v.z - c.z, d = Math.sqrt(dx * dx + dz * dz), R = c.r + .25;
+				if (d < R) { if (d < .001) { dx = .7; dz = .7; d = 1; } v.x = c.x + dx / d * R; v.z = c.z + dz / d * R; }
+			});
 		}
 
 		/* sungai & perahu */
-		var RVx = new T.Vector3(1, 0, -1).normalize(), UVx = new T.Vector3(-1, 0, -1).normalize(), ROAD = -8.2, boats = [], boatT = 1;
-		(function () {
-			var wg = new T.Group();
-			wg.add(box(320, .02, 3.0, new T.MeshBasicMaterial({ color: 0x4fb6e0, transparent: true, opacity: .5 }), 0, .01, 0));
-			var edge = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .6 });
-			wg.add(box(320, .022, .12, edge, 0, .02, 1.5), box(320, .022, .12, edge, 0, .02, -1.5));
-			var rip = new T.InstancedMesh(new T.BoxGeometry(.9, .022, .06), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7 }), 120), dm = new T.Object3D();
-			for (var i = 0; i < 120; i++) { dm.position.set((Math.random() - .5) * 300, .025, (Math.random() - .5) * 2.4); dm.updateMatrix(); rip.setMatrixAt(i, dm.matrix); }
-			wg.add(rip); wg.rotation.y = Math.PI / 4; wg.position.set(UVx.x * ROAD, 0, UVx.z * ROAD); scene.add(wg);
-		})();
+		var RVx = new T.Vector3(1, 0, -1).normalize(), UVx = new T.Vector3(-1, 0, -1).normalize(), ROAD = -6.5, BOATR = 17, boats = [], boatT = 1;
+		
 		var glassMat = M(0xcfe8f5), sailMat = new T.MeshLambertMaterial({ color: 0xffffff, side: T.DoubleSide }), wakeMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .4, depthWrite: false });
 		var sailShape = new T.Shape(); sailShape.moveTo(0, 0); sailShape.lineTo(0, 1.25); sailShape.lineTo(.8, 0); sailShape.closePath();
 		var sailGeo = new T.ShapeGeometry(sailShape), bowGeo = new T.ConeGeometry(.39, .6, 4), mastGeo = new T.CylinderGeometry(.025, .025, 1.5, 6), wakeGeo = new T.PlaneGeometry(.8, 1.9);
@@ -280,7 +318,7 @@
 		function stepBoats(dt) {
 			boatT -= dt;
 			if (boatT <= 0 && boats.length < 6) {
-				var dir = Math.random() < .5 ? 1 : -1, g = makeBoat(), c = { g: g, dir: dir, s: -dir * CLIM, speed: 2.4 + Math.random() * 1.6, state: 'sail', stopS: -3 + Math.random() * 8, stop: Math.random() < .5 && people.length < 190, pt: 0, dropped: false, went: false, ph: Math.random() * 6 };
+				var dir = Math.random() < .5 ? 1 : -1, g = makeBoat(), c = { g: g, dir: dir, s: -dir * BOATR, speed: 2.4 + Math.random() * 1.6, state: 'sail', stopS: -3 + Math.random() * 8, stop: Math.random() < .5 && people.length < 190, pt: 0, dropped: false, went: false, ph: Math.random() * 6 };
 				g.rotation.y = Math.atan2(RVx.x * dir, RVx.z * dir); g.position.copy(boatPos(c)); scene.add(g); boats.push(c); boatT = 1.8 + Math.random() * 2.8;
 			}
 			for (var i = boats.length - 1; i >= 0; i--) {
@@ -288,16 +326,16 @@
 				if (c.state === 'sail') {
 					c.s += c.dir * c.speed * dt; c.g.position.copy(boatPos(c));
 					if (c.stop && !c.went && c.dir * (c.s - c.stopS) >= 0) { c.state = 'dock'; c.pt = 0; c.went = true; }
-					if (Math.abs(c.s) > CLIM + 1) { scene.remove(c.g); boats.splice(i, 1); continue; }
+					if (Math.abs(c.s) > BOATR + .5) { scene.remove(c.g); boats.splice(i, 1); continue; }
 				} else {
 					c.pt += dt;
 					if (c.pt > .6 && !c.dropped) {
 						c.dropped = true; var n = 2 + Math.floor(Math.random() * 3), bp = boatPos(c), d = 1.75 - (c.dir > 0 ? -.6 : .6);
-						for (var k = 0; k < n; k++) spawn(bp.clone().addScaledVector(UVx, d + Math.random() * .3).addScaledVector(RVx, (Math.random() - .5) * .9));
+						for (var k = 0; k < n; k++) spawn(coastNear(bp.x, bp.z));
 					}
 					if (c.pt > 2.2) c.state = 'sail';
 				}
-				c.g.position.y = Math.sin(time * 2 + c.ph) * .03; c.g.rotation.z = Math.sin(time * 1.6 + c.ph) * .05;
+				c.g.scale.setScalar(1.4 * Math.max(.01, Math.min(1, (BOATR - Math.abs(c.s)) / 2.5))); c.g.position.y = Math.sin(time * 2 + c.ph) * .03; c.g.rotation.z = Math.sin(time * 1.6 + c.ph) * .05;
 			}
 		}
 
@@ -389,7 +427,7 @@
 					g.position.addScaledVector(tmp, Math.min(d, p.speed * (p.panic > 0 ? 1.8 : 1) * dt));
 					avoidBars(g.position);
 					g.rotation.y = Math.atan2(tmp.x, tmp.z);
-					var w = time * 9 + p.ph; g.position.y = Math.abs(Math.sin(w)) * .06; g.rotation.z = Math.sin(w) * .05;
+					var w = time * 9 + p.ph; g.position.y = Math.abs(Math.sin(w)) * .06; g.rotation.z = Math.sin(w) * .05; g.scale.setScalar(Math.min(1, p.age * 2.5));
 				} else if (p.state === 'trade') { // jual beli di lapak: koin ke penjual, barang ke pembeli
 					p.tt += dt; g.position.y = 0; g.rotation.z = 0;
 					g.rotation.y = Math.atan2(p.stall.pos.x - g.position.x, p.stall.pos.z - g.position.z);
@@ -410,7 +448,7 @@
 				if (old) { old.state = 'leave'; old.pop = 0; }
 			}
 			stalls.forEach(function (s, k) { s.seller.position.y = Math.abs(Math.sin(time * 2.4 + k)) * .03; });
-			pulse.position.y = ((time % 2.4) / 2.4) * POLE_H; stepItems(dt); stepWeather(dt); stepBoats(dt); stepPlanes(dt); stepPuffs(dt);
+			pulse.position.y = ((time % 2.4) / 2.4) * POLE_H; stepItems(dt); stepWeather(dt); stepWaves(dt); stepBoats(dt); stepPlanes(dt); stepPuffs(dt);
 			var ratio = Math.min(1, fans / Math.round(MAXF * load));
 			bars.forEach(function (b) { b.h += ((.05 + b.base * ratio) - b.h) * Math.min(1, dt * 2.2); b.m.scale.y = Math.max(.01, b.h); });
 			decals.forEach(function (m) { m.material.opacity = m.userData.base * (.7 + .3 * Math.sin(time * 1.6 + m.userData.i * 1.4)); });
