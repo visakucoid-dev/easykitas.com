@@ -16,14 +16,45 @@ defined( 'ABSPATH' ) || exit;
 		<linearGradient id="ekHairB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9693f"/><stop offset="1" stop-color="#6a3519"/></linearGradient>
 		<linearGradient id="ekPack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8059"/><stop offset="1" stop-color="#c93a1e"/></linearGradient>
 		<linearGradient id="ekJeans" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52678c"/><stop offset="1" stop-color="#2d3c58"/></linearGradient>
+		<g id="ekPlane">
+			<path d="M54 46 L4 80 L4 88 L54 72Z" fill="#e4eaf3" stroke="#8d9bb0" stroke-width="1.200" stroke-linejoin="round"/>
+			<path d="M66 46 L116 80 L116 88 L66 72Z" fill="#e4eaf3" stroke="#8d9bb0" stroke-width="1.200" stroke-linejoin="round"/>
+			<path d="M55 100 L34 114 L34 119 L55 113Z" fill="#e4eaf3" stroke="#8d9bb0" stroke-width="1.200" stroke-linejoin="round"/>
+			<path d="M65 100 L86 114 L86 119 L65 113Z" fill="#e4eaf3" stroke="#8d9bb0" stroke-width="1.200" stroke-linejoin="round"/>
+			<rect x="25" y="62" width="9" height="19" rx="4.500" fill="#c3cddb" stroke="#8d9bb0" stroke-width="1"/>
+			<rect x="86" y="62" width="9" height="19" rx="4.500" fill="#c3cddb" stroke="#8d9bb0" stroke-width="1"/>
+			<path d="M60 3 C65 3 67 12 67 24 L67 88 C67 98 64 108 60 120 C56 108 53 98 53 88 L53 24 C53 12 55 3 60 3Z" fill="#fff" stroke="#8d9bb0" stroke-width="1.300"/>
+			<path d="M60 3 C65 3 67 12 67 24 L60 24Z" fill="#f1f4f9"/>
+			<path d="M56.500 15 Q60 10 63.500 15 L63 19 L57 19Z" fill="#4f6f94"/>
+			<path d="M60 26 V92" stroke="#b9c5d6" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/>
+			<path d="M60 90 V118" stroke="#EE4B2B" stroke-width="3.200" stroke-linecap="round"/>
+		</g>
 	</defs>
 
 	<!-- backdrop -->
 	<ellipse class="ek-sc-blob" cx="262" cy="262" rx="250" ry="46"/>
 	<circle class="ek-sc-spark ek-sp1" cx="36" cy="140" r="4"/>
 	<circle class="ek-sc-spark ek-sp2" cx="496" cy="170" r="5"/>
-	<path class="ek-sc-spark ek-sp3" d="M470 100 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
-	<path class="ek-sc-spark ek-sp4" d="M62 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+
+	<!-- pesawat di langit -->
+	<g transform="translate(63 -4) rotate(36)">
+		<g class="ek-sc-plane ek-pl1">
+			<path class="ek-sc-trail" d="M60 124 L60 330" transform="scale(0.34)" stroke="#cfd8e6" stroke-width="5.0" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
+			<g transform="scale(0.34) translate(-60 -60)"><use href="#ekPlane"/></g>
+		</g>
+	</g>
+	<g transform="translate(268 18) rotate(58)">
+		<g class="ek-sc-plane ek-pl2">
+			<path class="ek-sc-trail" d="M60 124 L60 330" transform="scale(0.27)" stroke="#cfd8e6" stroke-width="3.97" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
+			<g transform="scale(0.27) translate(-60 -60)"><use href="#ekPlane"/></g>
+		</g>
+	</g>
+	<g transform="translate(433 -36) rotate(24)">
+		<g class="ek-sc-plane ek-pl3">
+			<path class="ek-sc-trail" d="M60 124 L60 330" transform="scale(0.4)" stroke="#cfd8e6" stroke-width="5.88" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
+			<g transform="scale(0.4) translate(-60 -60)"><use href="#ekPlane"/></g>
+		</g>
+	</g>
 
 	<!-- ===== client (right) ===== -->
 	<g transform="translate(66 0)"><g class="ek-sc-client">
@@ -53,8 +84,10 @@ defined( 'ABSPATH' ) || exit;
 				<rect x="244" y="206" width="14" height="2.500" rx="1.200" fill="#e0b64a"/>
 			</g>
 		</g>
+		<rect x="330" y="134" width="20" height="18" rx="7" fill="url(#ekSkinB)"/>
 		<!-- head -->
 		<g class="ek-sc-nod">
+			<g transform="translate(0 8)">
 			<ellipse cx="305" cy="108" rx="7" ry="9" fill="url(#ekSkinB)"/><ellipse cx="375" cy="108" rx="7" ry="9" fill="url(#ekSkinB)"/>
 			<circle cx="340" cy="104" r="36" fill="url(#ekSkinB)"/>
 			<!-- hair -->
@@ -70,6 +103,7 @@ defined( 'ABSPATH' ) || exit;
 			<path d="M329 125 q11 13 22 0z" fill="#7d2a25"/><path d="M331 125 h18 q-2 4 -9 4 q-7 0 -9 -4z" fill="#fff"/>
 			<circle cx="316" cy="116" r="6" fill="#ee8f72" opacity=".4"/><circle cx="364" cy="116" r="6" fill="#ee8f72" opacity=".4"/>
 			<ellipse cx="324" cy="84" rx="14" ry="7" fill="#fff" opacity=".2" transform="rotate(-25 324 84)"/>
+			</g>
 		</g>
 	</g>
 
@@ -100,8 +134,10 @@ defined( 'ABSPATH' ) || exit;
 			<path d="M182 174 q26 0 38 24" fill="none" stroke="#2b4170" stroke-width="19" stroke-linecap="round"/>
 			<circle cx="222" cy="202" r="9" fill="url(#ekSkinA)"/>
 		</g>
+		<rect x="140" y="134" width="20" height="18" rx="7" fill="url(#ekSkinA)"/>
 		<!-- head -->
 		<g class="ek-sc-bob">
+			<g transform="translate(0 8)">
 			<ellipse cx="114" cy="108" rx="7" ry="9" fill="url(#ekSkinA)"/><ellipse cx="186" cy="108" rx="7" ry="9" fill="url(#ekSkinA)"/>
 			<circle cx="150" cy="104" r="36" fill="url(#ekSkinA)"/>
 			<!-- hair + bun -->
@@ -116,6 +152,7 @@ defined( 'ABSPATH' ) || exit;
 			<path d="M139 124 q11 14 22 0z" fill="#7d2a25"/><path d="M141 124 h18 q-2 4 -9 4 q-7 0 -9 -4z" fill="#fff"/>
 			<circle cx="126" cy="118" r="6.500" fill="#f49a82" opacity=".5"/><circle cx="174" cy="118" r="6.500" fill="#f49a82" opacity=".5"/>
 			<ellipse cx="134" cy="84" rx="14" ry="7" fill="#fff" opacity=".28" transform="rotate(-25 134 84)"/>
+			</g>
 		</g>
 	</g>
 
@@ -123,18 +160,18 @@ defined( 'ABSPATH' ) || exit;
 
 	<!-- speech bubbles -->
 	<g class="ek-sc-bub ek-bub-a">
-		<rect x="8" y="12" width="152" height="34" rx="17" fill="#fff" stroke="#E8E2DA"/>
-		<path d="M102 46 l8 14 l9 -14z" fill="#fff" stroke="#E8E2DA"/><path d="M103 45 h15" stroke="#fff" stroke-width="3"/>
-		<text x="84" y="34" text-anchor="middle"><?php ek_e( 'Need a KITAS?', 'Butuh KITAS?' ); ?></text>
+		<rect x="8" y="5" width="152" height="34" rx="17" fill="#fff" stroke="#E8E2DA"/>
+		<path d="M102 39 l8 14 l9 -14z" fill="#fff" stroke="#E8E2DA"/><path d="M103 38 h15" stroke="#fff" stroke-width="3"/>
+		<text x="84" y="27" text-anchor="middle"><?php ek_e( 'Need a KITAS?', 'Butuh KITAS?' ); ?></text>
 	</g>
 	<g class="ek-sc-bub ek-bub-b">
-		<rect x="322" y="12" width="136" height="34" rx="17" fill="#fff" stroke="#E8E2DA"/>
-		<path d="M384 46 l8 14 l9 -14z" fill="#fff" stroke="#E8E2DA"/><path d="M385 45 h15" stroke="#fff" stroke-width="3"/>
-		<text x="390" y="34" text-anchor="middle"><?php ek_e( 'Yes, please help!', 'Ya, tolong bantu!' ); ?></text>
+		<rect x="322" y="5" width="136" height="34" rx="17" fill="#fff" stroke="#E8E2DA"/>
+		<path d="M384 39 l8 14 l9 -14z" fill="#fff" stroke="#E8E2DA"/><path d="M385 38 h15" stroke="#fff" stroke-width="3"/>
+		<text x="390" y="27" text-anchor="middle"><?php ek_e( 'Yes, please help!', 'Ya, tolong bantu!' ); ?></text>
 	</g>
 	<g class="ek-sc-bub ek-bub-c">
-		<rect x="8" y="12" width="190" height="34" rx="17" fill="#fff" stroke="#E8E2DA"/>
-		<path d="M102 46 l8 14 l9 -14z" fill="#fff" stroke="#E8E2DA"/><path d="M103 45 h15" stroke="#fff" stroke-width="3"/>
-		<text x="103" y="34" text-anchor="middle"><?php ek_e( 'We handle it all', 'Kami yang urus semua' ); ?></text>
+		<rect x="8" y="5" width="190" height="34" rx="17" fill="#fff" stroke="#E8E2DA"/>
+		<path d="M102 39 l8 14 l9 -14z" fill="#fff" stroke="#E8E2DA"/><path d="M103 38 h15" stroke="#fff" stroke-width="3"/>
+		<text x="103" y="27" text-anchor="middle"><?php ek_e( 'We handle it all', 'Kami yang urus semua' ); ?></text>
 	</g>
 </svg>
