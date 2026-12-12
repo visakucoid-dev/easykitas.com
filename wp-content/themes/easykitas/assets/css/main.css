@@ -394,13 +394,13 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 .ek-sc-spark{fill:var(--brand);opacity:.7;transform-box:fill-box;transform-origin:center;animation:ek-twinkle 3s ease-in-out infinite}
 .ek-sp2{animation-delay:.8s;fill:#f5a623}.ek-sp3{animation-delay:1.4s}.ek-sp4{animation-delay:2.1s;fill:#f5a623}
 @keyframes ek-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
-.ek-sc-bob{transform-origin:150px 112px;animation:ek-bob 2.6s ease-in-out infinite}
+.ek-sc-bob{transform-origin:150px 140px;animation:ek-bob 2.6s ease-in-out infinite}
 @keyframes ek-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5px) rotate(-1.5deg)}}
-.ek-sc-nod{transform-origin:340px 112px;animation:ek-nod 3s ease-in-out infinite}
+.ek-sc-nod{transform-origin:340px 140px;animation:ek-nod 3s ease-in-out infinite}
 @keyframes ek-nod{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(6deg)}75%{transform:rotate(-1deg)}85%{transform:rotate(5deg)}}
-.ek-sc-wave{transform-origin:182px 130px;animation:ek-wave 2.4s ease-in-out infinite}
+.ek-sc-wave{transform-origin:184px 174px;animation:ek-wave 2.4s ease-in-out infinite}
 @keyframes ek-wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
-.ek-sc-pass{transform-origin:306px 134px;animation:ek-offer 3.2s ease-in-out infinite}
+.ek-sc-pass{transform-origin:308px 176px;animation:ek-offer 3.2s ease-in-out infinite}
 @keyframes ek-offer{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-6px) rotate(-4deg)}}
 .ek-sc-eye{transform-box:fill-box;transform-origin:center;animation:ek-blink 4.5s infinite}
 @keyframes ek-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
