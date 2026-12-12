@@ -47,7 +47,7 @@ $ek_data = array(
 		'notAvail' => ek_tr( 'Express not available', 'Express tidak tersedia' ),
 		'years'    => ek_tr( 'Years', 'Tahun' ),
 		'perYear'  => ek_tr( '/ year', '/ tahun' ),
-		'feeNote'  => ek_tr( 'Mandatory Work KITAS fee, paid in USD', 'Biaya wajib KITAS Kerja, dibayar dalam USD' ),
+		'feeNote'  => ek_tr( 'DPKK levy (Work KITAS, paid in USD)', 'DPKK levy (KITAS Kerja, dibayar dalam USD)' ),
 		'perPage'  => ek_tr( 'per page', 'per halaman' ),
 	),
 );

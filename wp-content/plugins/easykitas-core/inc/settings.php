@@ -64,7 +64,7 @@ function ek_settings_page() {
 		'lat'        => 'Latitude',
 		'lng'        => 'Longitude',
 		'price_markup' => 'Price markup added to every service price, in IDR (digits only, e.g. 800000)',
-		'work_fee_usd' => 'Mandatory Work KITAS fee, USD per year per worker (digits only, e.g. 1200)',
+		'work_fee_usd' => 'DPKK levy for Work KITAS, USD per year per worker, max 2 years (digits only, e.g. 1200)',
 	);
 	echo '<div class="wrap"><h1>EasyKitas - Business Settings</h1>';
 	echo '<p>These details power the header/footer, contact page, WhatsApp buttons and the structured data (Schema.org) that search engines read. Fill in <strong>WhatsApp, email, address</strong> first.</p>';

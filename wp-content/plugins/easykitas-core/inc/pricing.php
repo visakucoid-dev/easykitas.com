@@ -208,7 +208,7 @@ function ek_prices() {
 /** Aturan harga (dipakai halaman daftar harga & kalkulator). */
 function ek_price_terms() {
 	return array(
-		array( 'Work KITAS carries a mandatory extra fee of USD 1,200 per year, per worker. It is paid in US dollars and is shown separately - it is not included in the Rupiah prices.', 'KITAS Kerja dikenai biaya wajib tambahan USD 1.200 per tahun, per pekerja. Dibayar dalam dolar AS dan ditampilkan terpisah - tidak termasuk dalam harga Rupiah.' ),
+		array( 'Work KITAS carries the DPKK levy: USD 1,200 per year, per worker, for a maximum of 2 years. It is paid in US dollars and is shown separately - it is not included in the Rupiah prices.', 'KITAS Kerja dikenai DPKK levy: USD 1.200 per tahun, per pekerja, maksimal 2 tahun. Dibayar dalam dolar AS dan ditampilkan terpisah - tidak termasuk dalam harga Rupiah.' ),
 		array( 'Prices are in Indonesian Rupiah (IDR) per person per application and include service fees, PNBP (state fees) and consular fees.', 'Harga dalam Rupiah (IDR) per orang per pengajuan, sudah termasuk biaya jasa, PNBP, dan biaya konsuler.' ),
 		array( 'Not included: RPTKA, sponsor costs, taxes and third-party fees. These are confirmed separately.', 'Belum termasuk RPTKA, sponsor, pajak, dan biaya pihak ketiga. Semuanya dikonfirmasi terpisah.' ),
 		array( 'Timeline is counted from complete documents: Regular 1-2 months, Express 14-21 working days (excluding weekends and public holidays).', 'Estimasi waktu dihitung sejak dokumen lengkap: Regular 1-2 bulan, Express 14-21 hari kerja (di luar akhir pekan dan libur nasional).' ),

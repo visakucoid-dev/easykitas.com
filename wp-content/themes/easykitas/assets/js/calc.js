@@ -106,10 +106,10 @@
 		setLineTotal(tot, l);
 		var yrsLabel = null;
 		if (it && it.f) {
-			var yin = h('input', { type: 'number', min: '1', max: '5', inputmode: 'numeric', value: String(l.years), 'class': 'ek-calc-qty', 'aria-label': T.years });
+			var yin = h('input', { type: 'number', min: '1', max: '2', inputmode: 'numeric', value: String(l.years), 'class': 'ek-calc-qty', 'aria-label': T.years });
 			yin.addEventListener('input', function () {
 				var v = parseInt(yin.value, 10);
-				l.years = v > 0 ? Math.min(v, 5) : 0;
+				l.years = v > 0 ? Math.min(v, 2) : 0;
 				updateTotals();
 			});
 			yin.addEventListener('blur', function () { if (!(l.years > 0)) { l.years = 1; render(); } });
@@ -136,7 +136,7 @@
 		lines.forEach(function (l) {
 			var it = byId[l.id];
 			if (!it) { return; }
-			out.push('- ' + it.n + ' (' + (l.speed === 'express' && it.e ? T.express : T.regular) + ') x' + l.qty + ' = ' + idr(price(l)) + (it.f ? ' + ' + usd(fee(l)) + ' (' + l.years + ' ' + T.years.toLowerCase() + ')' : ''));
+			out.push('- ' + it.n + ' (' + (l.speed === 'express' && it.e ? T.express : T.regular) + ') x' + l.qty + ' = ' + idr(price(l)) + (it.f ? ' + ' + usd(fee(l)) + ' DPKK levy (' + l.years + ' ' + T.years.toLowerCase() + ')' : ''));
 		});
 		out.push(T.msgTotal + ': ' + idr(total) + (feeTotal() ? ' + ' + usd(feeTotal()) : ''));
 		return out.join('\n');
