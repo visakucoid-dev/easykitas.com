@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EK_THEME_VER', '1.0.7' );
+define( 'EK_THEME_VER', '1.0.8' );
 
 add_action(
 	'after_setup_theme',

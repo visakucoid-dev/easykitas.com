@@ -293,9 +293,7 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 .ek-prose ul,.ek-prose ol{padding-left:1.3em}.ek-prose li{margin-bottom:.35em}
 
 /* Ilustrasi orang */
-.ek-hero-art{min-height:0}
 .ek-hero-img{display:block;width:100%;height:auto;border-radius:28px}
-.ek-hero-art .ek-cc-1{left:12px;bottom:48px}.ek-hero-art .ek-cc-2{right:14px;bottom:14px}
 .ek-persona img{width:100%;height:auto;border-radius:14px;margin-bottom:14px;display:block}
 .ek-figure{margin:0 0 28px}.ek-figure img{width:100%;height:auto;border-radius:20px}
 

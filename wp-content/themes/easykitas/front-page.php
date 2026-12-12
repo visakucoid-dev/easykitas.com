@@ -25,8 +25,12 @@ $n_cat = count( ek_categories() );
 			</ul>
 		</div>
 
-		<div class="ek-hero-art">
-			<img class="ek-hero-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/photos/hero.jpg' ) ); ?>" width="1400" height="788" alt="<?php echo esc_attr( ek_tr( 'Colleagues from different backgrounds discussing visa plans in a bright office', 'Tim beragam berdiskusi tentang rencana visa dan relokasi di kantor yang terang' ) ); ?>" fetchpriority="high">
+		<div class="ek-hero-art" aria-hidden="true">
+			<div class="ek-pass">
+				<div class="ek-pass-top"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/logo-icon.png' ) ); ?>" width="34" height="34" alt=""><span>ITAS · <?php ek_e( 'Limited Stay Permit', 'Izin Tinggal Terbatas' ); ?></span></div>
+				<div class="ek-pass-lines"><i></i><i></i><i></i></div>
+				<div class="ek-pass-foot"><span>REPUBLIK INDONESIA</span><b>KITAS</b></div>
+			</div>
 			<div class="ek-chipcard ek-cc-1"><?php echo ek_icon( 'check', 18 ); // phpcs:ignore ?> <?php ek_e( 'Documents verified', 'Dokumen terverifikasi' ); ?></div>
 			<div class="ek-chipcard ek-cc-2"><?php echo ek_icon( 'clock', 18 ); // phpcs:ignore ?> <?php ek_e( 'Status tracked daily', 'Status dipantau harian' ); ?></div>
 		</div>
