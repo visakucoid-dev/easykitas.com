@@ -38,6 +38,7 @@ if ( ! defined( 'EK_CORE_VER' ) ) {
 
 require_once get_theme_file_path( 'inc/icons.php' );
 require_once get_theme_file_path( 'inc/helpers.php' );
+require_once get_theme_file_path( 'inc/search.php' );
 
 add_action(
 	'wp_enqueue_scripts',
@@ -58,6 +59,12 @@ add_action(
 		if ( is_front_page() ) {
 			$net_v = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/network.js' ) );
 			wp_enqueue_script( 'ek-net', get_theme_file_uri( 'assets/js/network.js' ), array(), $net_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+
+		// Pencarian visa & izin tinggal di beranda.
+		if ( is_front_page() ) {
+			$search_v = EK_THEME_VER . '.' . (int) @filemtime( get_theme_file_path( 'assets/js/search.js' ) );
+			wp_enqueue_script( 'ek-search', get_theme_file_uri( 'assets/js/search.js' ), array(), $search_v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}
 
 		// Kalkulator biaya - hanya di halamannya.

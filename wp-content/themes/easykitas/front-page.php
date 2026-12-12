@@ -69,6 +69,8 @@ $n_cat = count( ek_categories() );
 	</div>
 </section>
 
+<?php get_template_part( 'template-parts/home-search' ); ?>
+
 <section class="ek-section ek-finder-sec" id="finder">
 	<div class="ek-wrap">
 		<div class="ek-sec-head center">
