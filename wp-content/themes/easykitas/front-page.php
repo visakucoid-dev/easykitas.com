@@ -26,6 +26,7 @@ $n_cat = count( ek_categories() );
 		</div>
 
 		<div class="ek-hero-art" aria-hidden="true">
+			<?php get_template_part( 'template-parts/hero-scene' ); ?>
 			<div class="ek-pass">
 				<div class="ek-pass-top"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/logo-icon.png' ) ); ?>" width="34" height="34" alt=""><span>ITAS · <?php ek_e( 'Limited Stay Permit', 'Izin Tinggal Terbatas' ); ?></span></div>
 				<div class="ek-pass-lines"><i></i><i></i><i></i></div>

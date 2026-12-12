@@ -382,3 +382,61 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 .ek-calc-c3w .ek-calc-qty{width:84px}
 .ek-calc-feeline{margin-top:6px;font-size:.92rem}
 .ek-calc-feeline b{font-size:1.25rem;color:var(--brand)}
+
+/* ---- Hero scene: dua karakter kartun di belakang kartu KITAS ---- */
+.ek-hero-art{min-height:540px}
+.ek-scene{position:absolute;left:0;right:0;bottom:46px;width:100%;height:auto;z-index:0;overflow:visible;pointer-events:none}
+.ek-hero-art .ek-pass{z-index:2;width:min(330px,82%)}
+.ek-hero-art .ek-chipcard{z-index:3}
+.ek-hero-art .ek-cc-1{left:auto;right:8px;bottom:0;top:auto}
+.ek-hero-art .ek-cc-2{right:auto;left:8px;bottom:0;top:auto}
+.ek-sc-blob{fill:var(--tint)}
+.ek-sc-spark{fill:var(--brand);opacity:.7;transform-box:fill-box;transform-origin:center;animation:ek-twinkle 3s ease-in-out infinite}
+.ek-sp2{animation-delay:.8s;fill:#f5a623}.ek-sp3{animation-delay:1.4s}.ek-sp4{animation-delay:2.1s;fill:#f5a623}
+@keyframes ek-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
+.ek-sc-bob{transform-origin:150px 112px;animation:ek-bob 2.6s ease-in-out infinite}
+@keyframes ek-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5px) rotate(-1.5deg)}}
+.ek-sc-nod{transform-origin:340px 112px;animation:ek-nod 3s ease-in-out infinite}
+@keyframes ek-nod{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(6deg)}75%{transform:rotate(-1deg)}85%{transform:rotate(5deg)}}
+.ek-sc-wave{transform-origin:182px 130px;animation:ek-wave 2.4s ease-in-out infinite}
+@keyframes ek-wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.ek-sc-pass{transform-origin:306px 134px;animation:ek-offer 3.2s ease-in-out infinite}
+@keyframes ek-offer{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-6px) rotate(-4deg)}}
+.ek-sc-eye{transform-box:fill-box;transform-origin:center;animation:ek-blink 4.5s infinite}
+@keyframes ek-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ek-sc-advisor,.ek-sc-client{animation:ek-breathe 3.4s ease-in-out infinite}
+.ek-sc-client{animation-delay:.6s}
+@keyframes ek-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.ek-sc-bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.ek-sc-bub text{font:700 14px/1 var(--f-body,inherit);fill:var(--ink)}
+.ek-sc-bub rect,.ek-sc-bub path{filter:drop-shadow(0 4px 8px rgba(15,27,45,.12))}
+.ek-bub-a{opacity:1}
+.ek-sc-bub{animation:ek-say 9s ease-in-out infinite}
+.ek-bub-b{animation-delay:3s}.ek-bub-c{animation-delay:6s}
+@keyframes ek-say{0%{opacity:0;transform:scale(.7) translateY(6px)}4%{opacity:1;transform:scale(1) translateY(0)}29%{opacity:1;transform:scale(1) translateY(0)}33%,100%{opacity:0;transform:scale(.85) translateY(-4px)}}
+.ek-sc-stamp{opacity:0;transform-box:fill-box;transform-origin:center;animation:ek-stamp 9s ease-in-out infinite;animation-delay:6s}
+@keyframes ek-stamp{0%{opacity:0;transform:scale(.2) rotate(-25deg)}6%{opacity:1;transform:scale(1.25) rotate(8deg)}10%,28%{opacity:1;transform:scale(1) rotate(0)}33%,100%{opacity:0;transform:scale(.6)}}
+@media(max-width:860px){
+  .ek-hero-art{min-height:0;display:flex;flex-direction:column-reverse;padding-bottom:46px}
+  .ek-scene{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:440px;margin:4px auto 0}
+  .ek-hero-art .ek-pass{margin:8px auto 0;width:min(300px,80%)}
+  .ek-hero-art .ek-cc-1{top:auto;bottom:4px;right:auto;left:50%;transform:translateX(-50%)}.ek-hero-art .ek-cc-2{display:none}
+}
+
+/* Kartu KITAS: goyang, berputar, lalu bergantian di depan dan di belakang kedua karakter */
+.ek-hero-art{--ek-drop:78px}
+.ek-scene{z-index:1}
+.ek-hero-art .ek-pass{z-index:0;animation:ek-orbit 13s ease-in-out infinite;will-change:transform}
+@keyframes ek-orbit{
+  0%{transform:perspective(900px) translateY(0) rotate(-4deg) rotateY(0);z-index:0}
+  14%{transform:perspective(900px) translateY(6px) rotate(-1deg) rotateY(-10deg);z-index:0}
+  28%{transform:perspective(900px) translateY(calc(var(--ek-drop) * .8)) rotate(-7deg) scale(1.03) rotateY(0);z-index:3}
+  40%{transform:perspective(900px) translateY(var(--ek-drop)) rotate(4deg) scale(1.05) rotateY(8deg);z-index:3}
+  52%{transform:perspective(900px) translateY(var(--ek-drop)) rotate(-5deg) scale(1.05) rotateY(-8deg);z-index:3}
+  64%{transform:perspective(900px) translateY(calc(var(--ek-drop) * .55)) rotate(2deg) scale(1.02) rotateY(180deg);z-index:3}
+  78%{transform:perspective(900px) translateY(calc(var(--ek-drop) * .15)) rotate(-3deg) rotateY(360deg);z-index:0}
+  90%{transform:perspective(900px) translateY(2px) rotate(-6deg) rotateY(360deg);z-index:0}
+  100%{transform:perspective(900px) translateY(0) rotate(-4deg) rotateY(360deg);z-index:0}
+}
+@media(max-width:860px){.ek-hero-art{--ek-drop:56px}}
+.ek-hero-art .ek-chipcard{white-space:nowrap}
