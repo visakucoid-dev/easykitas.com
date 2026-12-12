@@ -133,7 +133,8 @@ function ek_seo_ctx() {
 		$crumbs[]     = array( $def[0], $ctx['url'] );
 	} elseif ( is_singular( 'post' ) ) {
 		$pid          = get_queried_object_id();
-		$ctx['title'] = get_the_title( $pid ) . " | $brand";
+		$pt           = html_entity_decode( wp_strip_all_tags( get_the_title( $pid ) ), ENT_QUOTES, 'UTF-8' );
+		$ctx['title'] = ( mb_strlen( $pt ) + mb_strlen( " | $brand" ) <= 66 ) ? "$pt | $brand" : $pt; // judul panjang: tanpa merek agar tidak terpotong.
 		$ctx['desc']  = ek_seo_trim( has_excerpt( $pid ) ? get_the_excerpt( $pid ) : get_post_field( 'post_content', $pid ), 158 );
 		$ctx['url']   = get_permalink( $pid );
 		$ctx['og_type']   = 'article';
@@ -190,7 +191,13 @@ function ek_seo_ctx() {
 	if ( is_paged() && ! $ctx['noindex'] ) {
 		$ctx['title'] .= ' - Page ' . (int) get_query_var( 'paged' );
 	}
-	$ctx['title']  = ek_seo_trim( $ctx['title'], 70 );
+	// Potong di batas kata TANPA tanda "…" (judul dengan elipsis terlihat buruk di hasil pencarian).
+	$ctx['title'] = html_entity_decode( wp_strip_all_tags( $ctx['title'] ), ENT_QUOTES, 'UTF-8' );
+	if ( mb_strlen( $ctx['title'] ) > 70 ) {
+		$cut          = mb_substr( $ctx['title'], 0, 70 );
+		$sp           = mb_strrpos( $cut, ' ' );
+		$ctx['title'] = rtrim( ( false !== $sp && $sp > 40 ) ? mb_substr( $cut, 0, $sp ) : $cut, " ,.;:-–|" );
+	}
 	$ctx['crumbs'] = $crumbs;
 	$c             = $ctx;
 	return $c;
@@ -201,6 +208,10 @@ function ek_seo_default_image() {
 	if ( $o ) {
 		return $o;
 	}
-	$f = get_theme_file_path( 'assets/img/og-default.png' );
-	return is_readable( $f ) ? get_theme_file_uri( 'assets/img/og-default.png' ) : '';
+	foreach ( array( 'assets/img/og-default.png', 'assets/img/photos/hero.jpg' ) as $rel ) {
+		if ( is_readable( get_theme_file_path( $rel ) ) ) {
+			return get_theme_file_uri( $rel );
+		}
+	}
+	return '';
 }
