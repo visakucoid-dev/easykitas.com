@@ -10,6 +10,7 @@
 	var byId = {};
 	D.cats.forEach(function (c) { c.items.forEach(function (it) { byId[it.id] = it; }); });
 
+	function usd(n) { return 'USD ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 	function idr(n) { return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function h(tag, attrs, kids) {
 		var el = document.createElement(tag);
@@ -24,12 +25,23 @@
 
 	var lines = [];
 	var seq = 0;
-	function newLine() { return { key: ++seq, id: 0, speed: 'regular', qty: 1 }; }
+	function newLine() { return { key: ++seq, id: 0, speed: 'regular', qty: 1, years: 1 }; }
 	function price(l) {
 		var it = byId[l.id];
 		if (!it) { return 0; }
 		var p = l.speed === 'express' && it.e ? it.e : it.r;
 		return p * (l.qty > 0 ? l.qty : 0);
+	}
+
+	function fee(l) {
+		var it = byId[l.id];
+		return it && it.f ? it.f * (l.years > 0 ? l.years : 0) * (l.qty > 0 ? l.qty : 0) : 0;
+	}
+	function setLineTotal(el, l) {
+		var it = byId[l.id];
+		el.textContent = it ? idr(price(l)) : '-';
+		var f = fee(l);
+		if (it && f) { el.appendChild(h('small', { 'class': 'ek-pfee', text: '+ ' + usd(f) })); }
 	}
 
 	var list = h('div', { 'class': 'ek-calc-lines' });
@@ -90,7 +102,19 @@
 			updateTotals();
 		});
 		qty.addEventListener('blur', function () { if (!(l.qty > 0)) { l.qty = 1; render(); } });
-		var tot = h('div', { 'class': 'ek-calc-line-total', 'data-total': String(l.key), text: it ? idr(price(l)) : '-' });
+		var tot = h('div', { 'class': 'ek-calc-line-total', 'data-total': String(l.key) });
+		setLineTotal(tot, l);
+		var yrsLabel = null;
+		if (it && it.f) {
+			var yin = h('input', { type: 'number', min: '1', max: '5', inputmode: 'numeric', value: String(l.years), 'class': 'ek-calc-qty', 'aria-label': T.years });
+			yin.addEventListener('input', function () {
+				var v = parseInt(yin.value, 10);
+				l.years = v > 0 ? Math.min(v, 5) : 0;
+				updateTotals();
+			});
+			yin.addEventListener('blur', function () { if (!(l.years > 0)) { l.years = 1; render(); } });
+			yrsLabel = h('label', { 'class': 'ek-calc-c3' }, [h('span', { text: T.years }), yin]);
+		}
 		var rm = h('button', { type: 'button', 'class': 'ek-calc-rm', 'aria-label': T.remove, text: '×' });
 		rm.addEventListener('click', function () {
 			lines = lines.filter(function (x) { return x !== l; });
@@ -101,7 +125,7 @@
 		return h('div', { 'class': 'ek-calc-line' }, [
 			h('div', { 'class': 'ek-calc-c1' }, [selectFor(l)]),
 			h('div', { 'class': 'ek-calc-c2' }, [speedFor(l)]),
-			h('label', { 'class': 'ek-calc-c3' }, [h('span', { text: it && it.u ? T.qtyPage : T.qty }), qty]),
+			h('div', { 'class': 'ek-calc-c3w' }, [h('label', { 'class': 'ek-calc-c3' }, [h('span', { text: it && it.u ? T.qtyPage : T.qty }), qty]), yrsLabel]),
 			tot,
 			rm
 		]);
@@ -112,10 +136,16 @@
 		lines.forEach(function (l) {
 			var it = byId[l.id];
 			if (!it) { return; }
-			out.push('- ' + it.n + ' (' + (l.speed === 'express' && it.e ? T.express : T.regular) + ') x' + l.qty + ' = ' + idr(price(l)));
+			out.push('- ' + it.n + ' (' + (l.speed === 'express' && it.e ? T.express : T.regular) + ') x' + l.qty + ' = ' + idr(price(l)) + (it.f ? ' + ' + usd(fee(l)) + ' (' + l.years + ' ' + T.years.toLowerCase() + ')' : ''));
 		});
-		out.push(T.msgTotal + ': ' + idr(total));
+		out.push(T.msgTotal + ': ' + idr(total) + (feeTotal() ? ' + ' + usd(feeTotal()) : ''));
 		return out.join('\n');
+	}
+
+	function feeTotal() {
+		var f = 0;
+		lines.forEach(function (l) { f += fee(l); });
+		return f;
 	}
 
 	function updateTotals() {
@@ -125,7 +155,7 @@
 			var t = price(l);
 			if (it) { total += t; n++; }
 			var el = root.querySelector('[data-total="' + l.key + '"]');
-			if (el) { el.textContent = it ? idr(t) : '-'; }
+			if (el) { setLineTotal(el, l); }
 		});
 		sum.textContent = '';
 		if (!n) {
@@ -133,6 +163,10 @@
 			return;
 		}
 		sum.appendChild(h('div', { 'class': 'ek-calc-total' }, [h('span', { text: T.total }), h('b', { text: idr(total) })]));
+		var ft = feeTotal();
+		if (ft) {
+			sum.appendChild(h('div', { 'class': 'ek-calc-total ek-calc-feeline' }, [h('span', { text: T.feeNote }), h('b', { text: '+ ' + usd(ft) })]));
+		}
 		sum.appendChild(h('p', { 'class': 'ek-fine', text: T.eta }));
 		var href = D.wa ? ('https://wa.me/' + D.wa + '?text=' + encodeURIComponent(waText(total))) : D.contact;
 		sum.appendChild(h('p', { 'class': 'ek-calc-cta' }, [

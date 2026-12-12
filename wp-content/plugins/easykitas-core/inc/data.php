@@ -97,6 +97,7 @@ function ek_defaults() {
 		'lat'        => '',
 		'lng'        => '',
 		'price_markup' => '800000',
+		'work_fee_usd' => '1200',
 	);
 }
 

@@ -17,6 +17,17 @@ function ek_price_markup() {
 	return max( 0, $v );
 }
 
+/** Biaya wajib KITAS Kerja, USD per tahun per pekerja (default 1200). */
+function ek_work_fee_usd() {
+	$v = (int) preg_replace( '/\D+/', '', (string) ek_opt( 'work_fee_usd', '1200' ) );
+	return max( 0, $v );
+}
+
+/** Format USD: USD 1,200. */
+function ek_usd( $n ) {
+	return 'USD ' . number_format( (int) $n, 0, '.', ',' );
+}
+
 /** Format Rupiah: Rp 15.700.000. */
 function ek_idr( $n ) {
 	return 'Rp ' . number_format( (int) $n, 0, ',', '.' );
@@ -170,6 +181,7 @@ function ek_prices() {
 		$exp   = ( isset( $p[3] ) && preg_match( '/\d/', $p[3] ) ) ? (int) preg_replace( '/\D+/', '', $p[3] ) : 0;
 		$unit  = ( false !== stripos( $name, 'per-Halaman' ) ); // tarif per satuan: tanpa markup.
 		$add   = $unit ? 0 : $mk;
+		$fee   = ( 'Working KITAS' === $cat ) ? ek_work_fee_usd() : 0; // USD per tahun, ditagih terpisah.
 		if ( ! isset( $cats[ $cat ] ) ) {
 			$nm            = isset( $names[ $cat ] ) ? $names[ $cat ] : array( $cat, $cat );
 			$cats[ $cat ]  = array(
@@ -186,6 +198,7 @@ function ek_prices() {
 			'regular' => $reg + $add,
 			'express' => $exp ? $exp + $add : 0,
 			'unit'    => $unit,
+			'fee'     => $fee,
 		);
 	}
 	$cache = array( 'cats' => array_values( $cats ), 'onrequest' => $onreq );
@@ -195,8 +208,9 @@ function ek_prices() {
 /** Aturan harga (dipakai halaman daftar harga & kalkulator). */
 function ek_price_terms() {
 	return array(
+		array( 'Work KITAS carries a mandatory extra fee of USD 1,200 per year, per worker. It is paid in US dollars and is shown separately - it is not included in the Rupiah prices.', 'KITAS Kerja dikenai biaya wajib tambahan USD 1.200 per tahun, per pekerja. Dibayar dalam dolar AS dan ditampilkan terpisah - tidak termasuk dalam harga Rupiah.' ),
 		array( 'Prices are in Indonesian Rupiah (IDR) per person per application and include service fees, PNBP (state fees) and consular fees.', 'Harga dalam Rupiah (IDR) per orang per pengajuan, sudah termasuk biaya jasa, PNBP, dan biaya konsuler.' ),
-		array( 'Not included: DKPTKA/DPKK, RPTKA, sponsor costs, taxes and third-party fees. These are confirmed separately.', 'Belum termasuk DKPTKA/DPKK, RPTKA, sponsor, pajak, dan biaya pihak ketiga. Semuanya dikonfirmasi terpisah.' ),
+		array( 'Not included: RPTKA, sponsor costs, taxes and third-party fees. These are confirmed separately.', 'Belum termasuk RPTKA, sponsor, pajak, dan biaya pihak ketiga. Semuanya dikonfirmasi terpisah.' ),
 		array( 'Timeline is counted from complete documents: Regular 1-2 months, Express 14-21 working days (excluding weekends and public holidays).', 'Estimasi waktu dihitung sejak dokumen lengkap: Regular 1-2 bulan, Express 14-21 hari kerja (di luar akhir pekan dan libur nasional).' ),
 		array( 'Express is internal priority handling, not a guarantee of faster government processing or approval. Decisions rest with the authorities.', 'Express adalah prioritas internal, bukan jaminan percepatan atau persetujuan pemerintah. Keputusan ada pada instansi pemerintah.' ),
 		array( 'Companies and group applications are quoted separately. Final price is confirmed after we review your documents.', 'Harga khusus untuk perusahaan dan pengurusan kolektif berdasarkan penawaran. Harga final dikonfirmasi setelah dokumen Anda kami tinjau.' ),

@@ -15,6 +15,7 @@ foreach ( $ek_pr['cats'] as $c ) {
 			'r'  => $it['regular'],
 			'e'  => $it['express'],
 			'u'  => $it['unit'] ? 1 : 0,
+			'f'  => (int) $it['fee'],
 		);
 	}
 	$ek_c[] = array( 'name' => 'id' === $ek_ln ? $c['name_id'] : $c['name_en'], 'items' => $items );
@@ -44,6 +45,9 @@ $ek_data = array(
 		'msgHead'  => ek_tr( 'Hello, I would like a quote for:', 'Halo, saya ingin meminta penawaran untuk:' ),
 		'msgTotal' => ek_tr( 'Estimated total', 'Perkiraan total' ),
 		'notAvail' => ek_tr( 'Express not available', 'Express tidak tersedia' ),
+		'years'    => ek_tr( 'Years', 'Tahun' ),
+		'perYear'  => ek_tr( '/ year', '/ tahun' ),
+		'feeNote'  => ek_tr( 'Mandatory Work KITAS fee, paid in USD', 'Biaya wajib KITAS Kerja, dibayar dalam USD' ),
 		'perPage'  => ek_tr( 'per page', 'per halaman' ),
 	),
 );

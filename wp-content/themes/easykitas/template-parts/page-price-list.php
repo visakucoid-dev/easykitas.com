@@ -34,8 +34,8 @@ $ek_cur = 'id' === $ek_ln ? 1 : 0;
 				<?php foreach ( $c['items'] as $it ) : ?>
 					<div class="ek-prow" role="row">
 						<span class="ek-pname" role="cell"><?php echo esc_html( ek_price_label( $it['name'], $ek_ln ) ); ?></span>
-						<span class="ek-pval" role="cell" data-label="Regular"><?php echo esc_html( ek_idr( $it['regular'] ) ); ?><?php echo $it['unit'] ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?></span>
-						<span class="ek-pval<?php echo $it['express'] ? '' : ' is-none'; ?>" role="cell" data-label="Express"><?php echo $it['express'] ? esc_html( ek_idr( $it['express'] ) ) : esc_html( ek_tr( 'Not available', 'Tidak tersedia' ) ); ?><?php echo ( $it['express'] && $it['unit'] ) ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?></span>
+						<span class="ek-pval" role="cell" data-label="Regular"><?php echo esc_html( ek_idr( $it['regular'] ) ); ?><?php echo $it['unit'] ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?><?php echo ! empty( $it['fee'] ) ? '<small class="ek-pfee">+ ' . esc_html( ek_usd( $it['fee'] ) ) . ' ' . esc_html( ek_tr( '/ year', '/ tahun' ) ) . '</small>' : ''; ?></span>
+						<span class="ek-pval<?php echo $it['express'] ? '' : ' is-none'; ?>" role="cell" data-label="Express"><?php echo $it['express'] ? esc_html( ek_idr( $it['express'] ) ) : esc_html( ek_tr( 'Not available', 'Tidak tersedia' ) ); ?><?php echo ( $it['express'] && $it['unit'] ) ? '<em>' . esc_html( ek_tr( '/ page', '/ halaman' ) ) . '</em>' : ''; ?><?php echo ( $it['express'] && ! empty( $it['fee'] ) ) ? '<small class="ek-pfee">+ ' . esc_html( ek_usd( $it['fee'] ) ) . ' ' . esc_html( ek_tr( '/ year', '/ tahun' ) ) . '</small>' : ''; ?></span>
 					</div>
 				<?php endforeach; ?>
 			</div>
