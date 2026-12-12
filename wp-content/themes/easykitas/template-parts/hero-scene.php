@@ -6,16 +6,9 @@
  */
 defined( 'ABSPATH' ) || exit;
 ?>
-<svg class="ek-scene" viewBox="0 0 520 300" role="presentation" focusable="false" aria-hidden="true">
+<?php /* lapisan langit (pesawat + jejak asap) berada di belakang kartu KITAS */ ?>
+<svg class="ek-scene ek-sky" viewBox="0 0 520 300" role="presentation" focusable="false" aria-hidden="true">
 	<defs>
-		<radialGradient id="ekSkinA" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe6cc"/><stop offset="1" stop-color="#efb58a"/></radialGradient>
-		<radialGradient id="ekSkinB" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f6cc9c"/><stop offset="1" stop-color="#c78750"/></radialGradient>
-		<linearGradient id="ekNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34508a"/><stop offset="1" stop-color="#14223a"/></linearGradient>
-		<linearGradient id="ekBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9d0f7"/><stop offset="1" stop-color="#5b8fd4"/></linearGradient>
-		<linearGradient id="ekHairA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4430"/><stop offset="1" stop-color="#2b1a12"/></linearGradient>
-		<linearGradient id="ekHairB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9693f"/><stop offset="1" stop-color="#6a3519"/></linearGradient>
-		<linearGradient id="ekPack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8059"/><stop offset="1" stop-color="#c93a1e"/></linearGradient>
-		<linearGradient id="ekJeans" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52678c"/><stop offset="1" stop-color="#2d3c58"/></linearGradient>
 		<g id="ekPlane">
 			<path d="M54 46 L4 80 L4 88 L54 72Z" fill="#e4eaf3" stroke="#8d9bb0" stroke-width="1.200" stroke-linejoin="round"/>
 			<path d="M66 46 L116 80 L116 88 L66 72Z" fill="#e4eaf3" stroke="#8d9bb0" stroke-width="1.200" stroke-linejoin="round"/>
@@ -30,12 +23,6 @@ defined( 'ABSPATH' ) || exit;
 			<path d="M60 90 V118" stroke="#EE4B2B" stroke-width="3.200" stroke-linecap="round"/>
 		</g>
 	</defs>
-
-	<!-- backdrop -->
-	<ellipse class="ek-sc-blob" cx="262" cy="262" rx="250" ry="46"/>
-	<circle class="ek-sc-spark ek-sp1" cx="36" cy="140" r="4"/>
-	<circle class="ek-sc-spark ek-sp2" cx="496" cy="170" r="5"/>
-
 	<!-- pesawat di langit -->
 	<g transform="translate(118 -2) rotate(72)">
 		<g class="ek-sc-plane ek-pl1">
@@ -55,6 +42,24 @@ defined( 'ABSPATH' ) || exit;
 			<g transform="scale(0.56) translate(-60 -60)"><use href="#ekPlane"/></g>
 		</g>
 	</g>
+
+</svg>
+<svg class="ek-scene" viewBox="0 0 520 300" role="presentation" focusable="false" aria-hidden="true">
+	<defs>
+		<radialGradient id="ekSkinA" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe6cc"/><stop offset="1" stop-color="#efb58a"/></radialGradient>
+		<radialGradient id="ekSkinB" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f6cc9c"/><stop offset="1" stop-color="#c78750"/></radialGradient>
+		<linearGradient id="ekNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34508a"/><stop offset="1" stop-color="#14223a"/></linearGradient>
+		<linearGradient id="ekBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9d0f7"/><stop offset="1" stop-color="#5b8fd4"/></linearGradient>
+		<linearGradient id="ekHairA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4430"/><stop offset="1" stop-color="#2b1a12"/></linearGradient>
+		<linearGradient id="ekHairB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9693f"/><stop offset="1" stop-color="#6a3519"/></linearGradient>
+		<linearGradient id="ekPack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8059"/><stop offset="1" stop-color="#c93a1e"/></linearGradient>
+		<linearGradient id="ekJeans" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52678c"/><stop offset="1" stop-color="#2d3c58"/></linearGradient>
+	</defs>
+
+	<!-- backdrop -->
+	<ellipse class="ek-sc-blob" cx="262" cy="262" rx="250" ry="46"/>
+	<circle class="ek-sc-spark ek-sp1" cx="36" cy="140" r="4"/>
+	<circle class="ek-sc-spark ek-sp2" cx="496" cy="170" r="5"/>
 
 	<!-- ===== client (right) ===== -->
 	<g transform="translate(66 0)"><g class="ek-sc-client">

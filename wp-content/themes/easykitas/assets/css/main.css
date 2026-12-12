@@ -520,3 +520,7 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 @media(prefers-reduced-motion:reduce){.ek-sc-plane{opacity:1;transform:none}}
 .ek-sc-trail{animation:ek-trail 1.6s linear infinite;opacity:.8}
 @keyframes ek-trail{to{stroke-dashoffset:-22}}
+
+/* lapisan langit: pesawat & jejak asap di belakang kartu KITAS */
+.ek-hero-art .ek-sky{z-index:-1}
+@media(max-width:860px){.ek-hero-art .ek-sky{position:absolute;left:50%;top:0;bottom:auto;right:auto;transform:translateX(-50%);margin:0;width:100%;max-width:440px}}
