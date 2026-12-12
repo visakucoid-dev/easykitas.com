@@ -515,7 +515,8 @@ a.ek-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#f3
 @media(max-width:640px){.ek-search-wrap .ek-search .ek-search-in{padding:16px 46px 16px 50px}}
 
 /* pesawat di langit hero: melayang pelan, jejak awan bergerak */
-.ek-sc-plane{animation:ek-fly 7s ease-in-out infinite}.ek-pl2{animation-duration:9s;animation-delay:-3s}.ek-pl3{animation-duration:8s;animation-delay:-5s}
-@keyframes ek-fly{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-9px)}}
+.ek-sc-plane{animation:ek-fly 14s linear infinite;opacity:0}.ek-pl2{animation-duration:11s;animation-delay:-4s}.ek-pl3{animation-duration:16s;animation-delay:-9s}
+@keyframes ek-fly{0%{transform:translateY(105px);opacity:0}16%{opacity:1}84%{opacity:1}100%{transform:translateY(-105px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ek-sc-plane{opacity:1;transform:none}}
 .ek-sc-trail{animation:ek-trail 1.6s linear infinite;opacity:.8}
 @keyframes ek-trail{to{stroke-dashoffset:-22}}

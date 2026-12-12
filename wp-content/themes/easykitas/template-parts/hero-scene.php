@@ -37,19 +37,19 @@ defined( 'ABSPATH' ) || exit;
 	<circle class="ek-sc-spark ek-sp2" cx="496" cy="170" r="5"/>
 
 	<!-- pesawat di langit -->
-	<g transform="translate(63 -4) rotate(36)">
+	<g transform="translate(118 -2) rotate(72)">
 		<g class="ek-sc-plane ek-pl1">
 			<path class="ek-sc-trail" d="M60 124 L60 330" transform="scale(0.5)" stroke="#cfd8e6" stroke-width="5.0" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
 			<g transform="scale(0.5) translate(-60 -60)"><use href="#ekPlane"/></g>
 		</g>
 	</g>
-	<g transform="translate(268 18) rotate(58)">
+	<g transform="translate(262 22) rotate(-112)">
 		<g class="ek-sc-plane ek-pl2">
 			<path class="ek-sc-trail" d="M60 124 L60 330" transform="scale(0.38)" stroke="#cfd8e6" stroke-width="3.97" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
 			<g transform="scale(0.38) translate(-60 -60)"><use href="#ekPlane"/></g>
 		</g>
 	</g>
-	<g transform="translate(433 -36) rotate(24)">
+	<g transform="translate(420 -30) rotate(40)">
 		<g class="ek-sc-plane ek-pl3">
 			<path class="ek-sc-trail" d="M60 124 L60 330" transform="scale(0.56)" stroke="#cfd8e6" stroke-width="5.88" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
 			<g transform="scale(0.56) translate(-60 -60)"><use href="#ekPlane"/></g>
