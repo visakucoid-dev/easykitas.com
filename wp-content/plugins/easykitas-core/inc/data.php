@@ -97,6 +97,11 @@ function ek_defaults() {
 		'maps_url'   => '',
 		'lat'        => '',
 		'lng'        => '',
+		'smtp_host'    => 'mail.easykitas.com',
+		'smtp_port'    => '465',
+		'smtp_secure'  => 'ssl',
+		'smtp_user'    => 'customer@easykitas.com',
+		'smtp_pass'    => '',
 		'price_markup' => '1000000',
 		'work_fee_usd' => '1200',
 	);
