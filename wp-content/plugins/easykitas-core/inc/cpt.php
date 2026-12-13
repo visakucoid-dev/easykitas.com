@@ -100,7 +100,7 @@ add_action(
 			'ek_lead_msg',
 			'Lead details',
 			function ( $p ) {
-				$f = array( 'message', 'email', 'whatsapp', 'nationality', 'service', 'lang', 'page', 'ip' );
+				$f = array( 'message', 'email', 'whatsapp', 'nationality', 'service', 'lang', 'page', 'ip', 'mail' );
 				echo '<table class="widefat striped"><tbody>';
 				foreach ( $f as $k ) {
 					printf( '<tr><th style="width:140px">%s</th><td>%s</td></tr>', esc_html( ucfirst( $k ) ), nl2br( esc_html( (string) get_post_meta( $p->ID, '_ek_' . $k, true ) ) ) );

@@ -80,7 +80,23 @@ function ek_lead_submit() {
 
 	$to = ek_opt( 'email', get_option( 'admin_email' ) );
 	$body = "New EasyKitas enquiry\n\nName: $name\nEmail: $email\nWhatsApp: $wa\nNationality: $nat\nService: $svc_name\nLanguage: $lang\nPage: $page\n\nMessage:\n$note\n";
-	wp_mail( $to, '[EasyKitas] New enquiry: ' . $name, $body, array( 'Reply-To: ' . $name . ' <' . $email . '>' ) );
+	// Email tidak boleh mematikan form: lead sudah tersimpan. Hasil/penyebab gagal dicatat di lead.
+	$mail_err = '';
+	$capture  = function ( $err ) use ( &$mail_err ) {
+		$mail_err = is_wp_error( $err ) ? $err->get_error_message() : 'unknown';
+	};
+	add_action( 'wp_mail_failed', $capture );
+	$sent = false;
+	try {
+		$reply = $name ? preg_replace( '/[^\p{L}\p{N} .\-]+/u', '', $name ) : '';
+		$sent  = wp_mail( $to, '[EasyKitas] New enquiry: ' . $name, $body, array( 'Reply-To: ' . trim( $reply . ' <' . $email . '>' ) ) );
+	} catch ( \Throwable $e ) {
+		$mail_err = get_class( $e ) . ': ' . $e->getMessage() . ' @' . basename( $e->getFile() ) . ':' . $e->getLine();
+	}
+	remove_action( 'wp_mail_failed', $capture );
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_post_meta( $id, '_ek_mail', $sent ? 'sent to ' . $to : 'NOT SENT to ' . $to . ( $mail_err ? ' - ' . $mail_err : '' ) );
+	}
 
 	$wa_text = $msg( "Hello EasyKitas, I'm $name. I'd like to ask about: ", "Halo EasyKitas, saya $name. Saya ingin bertanya tentang: " ) . ( $svc_name ? $svc_name : $msg( 'visa / KITAS', 'visa / KITAS' ) );
 
