@@ -47,6 +47,7 @@ function ek_settings_page() {
 		'brand'      => 'Brand name',
 		'legal_name' => 'Legal company name',
 		'whatsapp'   => 'WhatsApp number (with country code, e.g. 62812xxxxxxx)',
+		'whatsapp2'  => 'Second WhatsApp number (with country code, optional)',
 		'email'      => 'Contact email (leads are sent here)',
 		'phone'      => 'Phone',
 		'address'    => 'Street address',

@@ -47,6 +47,11 @@ function ek_seo_org_node() {
 		}
 		if ( count( $cp ) > 3 ) {
 			$org['contactPoint'] = $cp;
+			if ( ek_opt( 'whatsapp2' ) ) { // dua nomor: dua titik kontak.
+				$cp2              = $cp;
+				$cp2['telephone'] = '+' . ltrim( preg_replace( '/\D+/', '', ek_opt( 'whatsapp2' ) ), '+' );
+				$org['contactPoint'] = array( $cp, $cp2 );
+			}
 		}
 		if ( ek_opt( 'address' ) ) {
 			$org['address'] = array(

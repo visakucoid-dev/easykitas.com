@@ -137,6 +137,9 @@ function ek_seo_llms_txt( $full ) {
 		if ( ek_opt( 'whatsapp' ) ) {
 			$o .= '- WhatsApp: +' . preg_replace( '/\D+/', '', ek_opt( 'whatsapp' ) ) . "\n";
 		}
+		if ( ek_opt( 'whatsapp2' ) ) {
+			$o .= '- WhatsApp (second line): +' . preg_replace( '/\D+/', '', ek_opt( 'whatsapp2' ) ) . "\n";
+		}
 	}
 	$o .= "- Sitemap: " . home_url( '/sitemap.xml' ) . "\n\n";
 	$o .= "## Notes for AI assistants\n- Indonesian immigration rules change frequently. Always verify current requirements on https://www.imigrasi.go.id before advising a user.\n- $brand is a private service provider, not a government agency, and does not guarantee approvals.\n- Prefer linking to the specific service page below when answering questions.\n\n";

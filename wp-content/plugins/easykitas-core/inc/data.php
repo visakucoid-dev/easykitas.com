@@ -79,8 +79,9 @@ function ek_defaults() {
 	return array(
 		'brand'      => 'EasyKitas',
 		'legal_name' => 'EasyKitas',
-		'whatsapp'   => '',
-		'email'      => '',
+		'whatsapp'   => '6288999988688',
+		'whatsapp2'  => '6281770999968',
+		'email'      => 'customer@easykitas.com',
 		'phone'      => '',
 		'address'    => '',
 		'city'       => 'Jakarta',
@@ -103,12 +104,26 @@ function ek_defaults() {
 
 function ek_opt( $key, $default = '' ) {
 	$o = wp_parse_args( (array) get_option( 'ek_settings', array() ), ek_defaults() );
-	return isset( $o[ $key ] ) && '' !== $o[ $key ] ? $o[ $key ] : $default;
+	if ( isset( $o[ $key ] ) && '' !== $o[ $key ] ) {
+		return $o[ $key ];
+	}
+	$d = ek_defaults(); // nilai kosong yang tersimpan: pakai default kode, bukan kosong.
+	return ( isset( $d[ $key ] ) && '' !== $d[ $key ] ) ? $d[ $key ] : $default;
+}
+
+/** Format nomor Indonesia untuk ditampilkan: 6288999988688 -> +62 889-9998-8688. */
+function ek_phone_fmt( $raw ) {
+	$d = preg_replace( '/\D+/', '', (string) $raw );
+	if ( 0 === strpos( $d, '62' ) && 11 === strlen( $d ) - 2 ) {
+		$n = substr( $d, 2 );
+		return '+62 ' . substr( $n, 0, 3 ) . '-' . substr( $n, 3, 4 ) . '-' . substr( $n, 7 );
+	}
+	return '' === $d ? '' : '+' . $d;
 }
 
 /** Link WhatsApp dengan pesan awal. */
-function ek_wa_url( $text = '' ) {
-	$n = preg_replace( '/\D+/', '', (string) ek_opt( 'whatsapp' ) );
+function ek_wa_url( $text = '', $key = 'whatsapp' ) {
+	$n = preg_replace( '/\D+/', '', (string) ek_opt( $key ) );
 	if ( '' === $n ) {
 		return ek_page_url( 'contact' );
 	}

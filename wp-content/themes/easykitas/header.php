@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p class="ek-tagline"><?php ek_e( 'You bring the plans. We navigate the visa & KITAS paperwork.', 'Anda punya rencana. Kami urus visa & KITAS-nya.' ); ?></p>
 		<div class="ek-topbar-r">
 			<?php if ( ek_opt( 'whatsapp' ) ) : ?>
-				<a href="<?php echo esc_url( ek_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo ek_icon( 'whatsapp', 15 ); // phpcs:ignore ?> +<?php echo esc_html( preg_replace( '/\D+/', '', ek_opt( 'whatsapp' ) ) ); ?></a>
+				<a href="<?php echo esc_url( ek_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo ek_icon( 'whatsapp', 15 ); // phpcs:ignore ?> <?php echo esc_html( ek_phone_fmt( ek_opt( 'whatsapp' ) ) ); ?></a>
+				<?php if ( ek_opt( 'whatsapp2' ) ) : ?><a href="<?php echo esc_url( ek_wa_url( '', 'whatsapp2' ) ); ?>" target="_blank" rel="noopener"><?php echo ek_icon( 'whatsapp', 15 ); // phpcs:ignore ?> <?php echo esc_html( ek_phone_fmt( ek_opt( 'whatsapp2' ) ) ); ?></a><?php endif; ?>
 			<?php endif; ?>
 			<?php if ( ek_opt( 'email' ) ) : ?>
 				<a href="mailto:<?php echo esc_attr( ek_opt( 'email' ) ); ?>"><?php echo ek_icon( 'mail', 15 ); // phpcs:ignore ?> <?php echo esc_html( ek_opt( 'email' ) ); ?></a>
