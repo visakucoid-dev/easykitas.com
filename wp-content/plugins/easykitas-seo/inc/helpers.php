@@ -45,6 +45,9 @@ function ek_seo_all_urls() {
 		$push( ek_home_url( 'en' ), ek_home_url( 'id' ), $front ? get_post_modified_time( 'c', true, $front ) : gmdate( 'c' ), '', '1.0', 'weekly' );
 
 		foreach ( ek_page_slug_map() as $slug => $x ) {
+			if ( ! ek_show_prices() && in_array( $slug, array( 'price-list', 'cost-calculator' ), true ) ) {
+				continue;
+			}
 			$p = get_page_by_path( $slug );
 			if ( ! $p || 'publish' !== $p->post_status ) {
 				continue;

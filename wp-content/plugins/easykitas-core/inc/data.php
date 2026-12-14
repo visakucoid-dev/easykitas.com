@@ -102,6 +102,7 @@ function ek_defaults() {
 		'smtp_secure'  => 'ssl',
 		'smtp_user'    => 'customer@easykitas.com',
 		'smtp_pass'    => '',
+		'show_prices'  => '0',
 		'price_markup' => '1000000',
 		'work_fee_usd' => '1200',
 	);

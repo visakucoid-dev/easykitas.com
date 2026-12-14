@@ -167,6 +167,9 @@ function ek_seo_llms_txt( $full ) {
 	}
 	$o .= "## Other pages\n";
 	foreach ( array( 'price-list', 'cost-calculator', 'how-it-works', 'about', 'faq', 'contact', 'blog' ) as $slug ) {
+		if ( ! ek_show_prices() && in_array( $slug, array( 'price-list', 'cost-calculator' ), true ) ) {
+			continue;
+		}
 		$o .= '- ' . ucfirst( str_replace( '-', ' ', $slug ) ) . ': ' . ek_page_url( $slug, 'en' ) . "\n";
 	}
 	return $o;

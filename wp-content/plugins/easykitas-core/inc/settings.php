@@ -46,6 +46,13 @@ add_action(
 	}
 );
 
+add_action(
+	'update_option_ek_settings',
+	function () {
+		delete_transient( 'ek_sitemap_xml' );
+	}
+);
+
 function ek_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -76,6 +83,7 @@ function ek_settings_page() {
 		'smtp_secure' => 'SMTP security: ssl, tls or none',
 		'smtp_user'  => 'SMTP username (the full mailbox address)',
 		'smtp_pass'  => 'SMTP password (leave blank to keep the saved one)',
+		'show_prices' => 'Show prices on the website: 1 = show, 0 = hide (price list, calculator, menu and search prices disappear)',
 		'price_markup' => 'Price markup added to every service price, in IDR (digits only, e.g. 1000000)',
 		'work_fee_usd' => 'DPKK levy for Work KITAS, USD per year per worker, max 2 years (digits only, e.g. 1200)',
 	);

@@ -11,6 +11,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Markup tetap per layanan (IDR). */
+/** Harga tampil di situs? Default: disembunyikan (Settings -> EasyKitas -> "Show prices", 1 = tampil). */
+function ek_show_prices() {
+	return '1' === (string) ek_opt( 'show_prices', '0' );
+}
+
+/* Saat harga disembunyikan, halaman daftar harga & kalkulator dialihkan (301) ke halaman Kontak. */
+add_action(
+	'template_redirect',
+	function () {
+		if ( ek_show_prices() || is_admin() ) {
+			return;
+		}
+		if ( is_page( 'price-list' ) || is_page( 'cost-calculator' ) ) {
+			wp_safe_redirect( ek_page_url( 'contact' ), 301 );
+			exit;
+		}
+	},
+	1
+);
+
 function ek_price_markup() {
 	$v = ek_opt( 'price_markup', '1000000' );
 	$v = (int) preg_replace( '/\D+/', '', (string) $v );

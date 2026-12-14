@@ -103,10 +103,10 @@ function ek_search_index() {
 				't'    => 'visa',
 				'n'    => $label,
 				'd'    => $svc ? (string) ek_sv( $svc, 'sub' ) : '',
-				'u'    => $slug ? ek_service_url( $slug ) : ek_page_url( 'price-list' ) . '#p-' . $pc['key'],
+				'u'    => $slug ? ek_service_url( $slug ) : ( ek_show_prices() ? ek_page_url( 'price-list' ) . '#p-' . $pc['key'] : ek_page_url( 'contact' ) ),
 				'c'    => $cat_name,
 				'code' => $code,
-				'p'    => $it['unit'] ? '' : ek_idr( $it['regular'] ),
+				'p'    => ( $it['unit'] || ! ek_show_prices() ) ? '' : ek_idr( $it['regular'] ),
 				'k'    => $it['name'] . ' ' . $pc['name_en'] . ' ' . $pc['name_id'],
 			);
 		}
@@ -118,7 +118,7 @@ function ek_search_index() {
 			't' => 'visa',
 			'n' => ek_price_label( $name, $lang ),
 			'd' => $svc ? (string) ek_sv( $svc, 'sub' ) : '',
-			'u' => $slug ? ek_service_url( $slug ) : ek_page_url( 'price-list' ) . '#p-on-request',
+			'u' => $slug ? ek_service_url( $slug ) : ( ek_show_prices() ? ek_page_url( 'price-list' ) . '#p-on-request' : ek_page_url( 'contact' ) ),
 			'c' => $is_id ? 'Sesuai penawaran' : 'On request',
 			'p' => '',
 			'k' => $name . ' ' . ( $svc ? (string) $svc['keywords'] : '' ),

@@ -69,7 +69,7 @@ function ek_faq_items( array $faqs ) {
 
 /** Nav utama. */
 function ek_primary_nav() {
-	return array(
+	$nav = array(
 		array( ek_tr( 'Services', 'Layanan' ), ek_services_url(), 'services' ),
 		array( ek_tr( 'How it works', 'Cara kerja' ), ek_page_url( 'how-it-works' ), 'how-it-works' ),
 		array( ek_tr( 'Pricing', 'Harga' ), ek_page_url( 'price-list' ), 'price-list' ),
@@ -77,4 +77,8 @@ function ek_primary_nav() {
 		array( 'FAQ', ek_page_url( 'faq' ), 'faq' ),
 		array( ek_tr( 'Insights', 'Wawasan' ), get_permalink( (int) get_option( 'page_for_posts' ) ), 'blog' ),
 	);
+	if ( ! ek_show_prices() ) {
+		$nav = array_values( array_filter( $nav, function ( $i ) { return 'price-list' !== $i[2]; } ) );
+	}
+	return $nav;
 }
