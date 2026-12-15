@@ -31,7 +31,7 @@ add_action(
 							$out[ $k ] = sanitize_email( $val );
 						} elseif ( 'smtp_secure' === $k ) {
 							$out[ $k ] = in_array( $val, array( 'ssl', 'tls', 'none' ), true ) ? $val : 'ssl';
-						} elseif ( in_array( $k, array( 'instagram', 'facebook', 'linkedin', 'youtube', 'tiktok', 'maps_url' ), true ) ) {
+						} elseif ( in_array( $k, array( 'instagram', 'facebook', 'linkedin', 'youtube', 'tiktok', 'maps_url', 'maps_url2' ), true ) ) {
 							$out[ $k ] = esc_url_raw( $val );
 						} elseif ( 'email' === $k ) {
 							$out[ $k ] = sanitize_email( $val );
@@ -68,6 +68,11 @@ function ek_settings_page() {
 		'city'       => 'City',
 		'region'     => 'Province / region',
 		'postal'     => 'Postal code',
+		'address2'   => 'Second office (Jakarta): street address',
+		'city2'      => 'Second office: city',
+		'region2'    => 'Second office: province / region',
+		'postal2'    => 'Second office: postal code',
+		'maps_url2'  => 'Second office: Google Maps URL',
 		'country'    => 'Country code',
 		'hours'      => 'Opening hours (text)',
 		'founded'    => 'Founded (year)',

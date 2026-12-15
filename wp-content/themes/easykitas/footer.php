@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php if ( ek_opt( 'whatsapp2' ) ) : ?><li><?php echo ek_icon( 'whatsapp', 16 ); // phpcs:ignore ?> <a href="<?php echo esc_url( ek_wa_url( '', 'whatsapp2' ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( ek_phone_fmt( ek_opt( 'whatsapp2' ) ) ); ?></a></li><?php endif; ?>
 				<?php if ( ek_opt( 'email' ) ) : ?><li><?php echo ek_icon( 'mail', 16 ); // phpcs:ignore ?> <a href="mailto:<?php echo esc_attr( ek_opt( 'email' ) ); ?>"><?php echo esc_html( ek_opt( 'email' ) ); ?></a></li><?php endif; ?>
 				<?php if ( ek_opt( 'address' ) ) : ?><li><?php echo ek_icon( 'pin', 16 ); // phpcs:ignore ?> <?php echo esc_html( ek_opt( 'address' ) . ', ' . ek_opt( 'city' ) . ', ' . ek_opt( 'region' ) . ' ' . ek_opt( 'postal' ) ); ?></li><?php endif; ?>
+				<?php if ( ek_opt( 'address2' ) ) : ?><li><?php echo ek_icon( 'pin', 16 ); // phpcs:ignore ?> <?php echo esc_html( ek_opt( 'address2' ) . ', ' . ek_opt( 'city2' ) . ', ' . ek_opt( 'region2' ) . ' ' . ek_opt( 'postal2' ) ); ?></li><?php endif; ?>
 			</ul>
 		</div>
 

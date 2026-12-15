@@ -54,14 +54,30 @@ function ek_seo_org_node() {
 			}
 		}
 		if ( ek_opt( 'address' ) ) {
-			$org['address'] = array(
-				'@type'           => 'PostalAddress',
-				'streetAddress'   => ek_opt( 'address' ),
-				'addressLocality' => ek_opt( 'city' ),
-				'addressRegion'   => ek_opt( 'region' ),
-				'postalCode'      => ek_opt( 'postal' ),
-				'addressCountry'  => ek_opt( 'country', 'ID' ),
+			$addr = array(
+				array(
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => ek_opt( 'address' ),
+					'addressLocality' => ek_opt( 'city' ),
+					'addressRegion'   => ek_opt( 'region' ),
+					'postalCode'      => ek_opt( 'postal' ),
+					'addressCountry'  => ek_opt( 'country', 'ID' ),
+				),
 			);
+			if ( ek_opt( 'address2' ) ) {
+				$a2 = array(
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => ek_opt( 'address2' ),
+					'addressLocality' => ek_opt( 'city2' ),
+					'addressRegion'   => ek_opt( 'region2' ),
+					'addressCountry'  => ek_opt( 'country', 'ID' ),
+				);
+				if ( ek_opt( 'postal2' ) ) {
+					$a2['postalCode'] = ek_opt( 'postal2' );
+				}
+				$addr[] = $a2;
+			}
+			$org['address'] = ( 1 === count( $addr ) ) ? $addr[0] : $addr;
 			if ( ek_opt( 'lat' ) && ek_opt( 'lng' ) ) {
 				$org['geo'] = array( '@type' => 'GeoCoordinates', 'latitude' => (float) ek_opt( 'lat' ), 'longitude' => (float) ek_opt( 'lng' ) );
 			}
