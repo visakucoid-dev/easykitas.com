@@ -25,6 +25,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<figure class="ek-figure"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/photos/about.jpg' ) ); ?>" width="1400" height="788" alt="<?php echo esc_attr( ek_tr( 'Colleagues discussing a visa application over a table', 'Rekan kerja berdiskusi tentang permohonan visa di meja rapat' ) ); ?>" loading="lazy"></figure>
 		<h2><?php ek_e( 'Who we help', 'Siapa yang kami bantu' ); ?></h2>
 		<p><?php ek_e( 'Business travellers, professionals taking up a job, investors, remote workers, retirees, students and families - plus companies that employ foreign staff and need RPTKA, KITAS and compliance handled correctly.', 'Pebisnis, profesional yang bekerja, investor, pekerja remote, pensiunan, pelajar, dan keluarga - serta perusahaan yang mempekerjakan tenaga kerja asing dan membutuhkan RPTKA, KITAS, dan kepatuhan yang benar.' ); ?></p>
+		<?php if ( ek_opt( 'address' ) || ek_opt( 'address2' ) ) : ?>
+		<h2><?php ek_e( 'Our offices', 'Kantor kami' ); ?></h2>
+		<?php foreach ( array( array( 'Semarang', '' ), array( 'Jakarta', '2' ) ) as $ek_of ) : $ek_s = $ek_of[1]; if ( ! ek_opt( 'address' . $ek_s ) ) { continue; } ?>
+		<p><strong><?php echo esc_html( $ek_of[0] ); ?></strong><br><?php echo esc_html( trim( ek_opt( 'address' . $ek_s ) . ', ' . ek_opt( 'city' . $ek_s ) . ', ' . ek_opt( 'region' . $ek_s ) . ' ' . ek_opt( 'postal' . $ek_s ) ) ); ?><?php if ( ek_opt( 'maps_url' . $ek_s ) ) : ?><br><a href="<?php echo esc_url( ek_opt( 'maps_url' . $ek_s ) ); ?>" target="_blank" rel="noopener">Google Maps</a><?php endif; ?></p>
+		<?php endforeach; ?>
+		<?php endif; ?>
 		<p class="center"><?php echo ek_cta_link( 'Talk to our team', 'Bicara dengan tim kami' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 	</div>
 </section>
