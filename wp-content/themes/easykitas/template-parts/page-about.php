@@ -31,6 +31,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p><strong><?php echo esc_html( $ek_of[0] ); ?></strong><br><?php echo esc_html( trim( ek_opt( 'address' . $ek_s ) . ', ' . ek_opt( 'city' . $ek_s ) . ', ' . ek_opt( 'region' . $ek_s ) . ' ' . ek_opt( 'postal' . $ek_s ) ) ); ?><?php if ( ek_opt( 'maps_url' . $ek_s ) ) : ?><br><a href="<?php echo esc_url( ek_opt( 'maps_url' . $ek_s ) ); ?>" target="_blank" rel="noopener">Google Maps</a><?php endif; ?></p>
 		<?php endforeach; ?>
 		<?php endif; ?>
+		<?php if ( ek_opt( 'whatsapp' ) ) : ?>
+		<h2><?php ek_e( 'Call or message us', 'Hubungi kami' ); ?></h2>
+		<p><strong>WhatsApp</strong>
+		<?php foreach ( array( 'whatsapp', 'whatsapp2' ) as $ek_wk ) : if ( ! ek_opt( $ek_wk ) ) { continue; } ?>
+		<br><a href="<?php echo esc_url( ek_wa_url( '', $ek_wk ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( ek_phone_fmt( ek_opt( $ek_wk ) ) ); ?></a>
+		<?php endforeach; ?></p>
+		<?php endif; ?>
 		<p class="center"><?php echo ek_cta_link( 'Talk to our team', 'Bicara dengan tim kami' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 	</div>
 </section>
