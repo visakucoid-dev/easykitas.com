@@ -59,6 +59,7 @@ function ek_seo_org_node() {
 				'streetAddress'   => ek_opt( 'address' ),
 				'addressLocality' => ek_opt( 'city' ),
 				'addressRegion'   => ek_opt( 'region' ),
+				'postalCode'      => ek_opt( 'postal' ),
 				'addressCountry'  => ek_opt( 'country', 'ID' ),
 			);
 			if ( ek_opt( 'lat' ) && ek_opt( 'lng' ) ) {

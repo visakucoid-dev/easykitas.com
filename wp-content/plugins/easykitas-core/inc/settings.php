@@ -67,6 +67,7 @@ function ek_settings_page() {
 		'address'    => 'Street address',
 		'city'       => 'City',
 		'region'     => 'Province / region',
+		'postal'     => 'Postal code',
 		'country'    => 'Country code',
 		'hours'      => 'Opening hours (text)',
 		'founded'    => 'Founded (year)',
