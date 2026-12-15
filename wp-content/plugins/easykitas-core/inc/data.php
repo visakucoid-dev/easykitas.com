@@ -80,7 +80,7 @@ function ek_defaults() {
 		'brand'      => 'EasyKitas',
 		'legal_name' => 'EasyKitas',
 		'whatsapp'   => '6288999988688',
-		'whatsapp2'  => '',
+		'whatsapp2'  => '6281770999968',
 		'email'      => 'customer@easykitas.com',
 		'phone'      => '',
 		'address'    => 'Jl. Pemuda No.118, Sekayu, Kec. Semarang Tengah',

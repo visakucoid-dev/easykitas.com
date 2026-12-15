@@ -3,7 +3,7 @@
  * Plugin Name:       EasyKitas Core
  * Plugin URI:        https://easykitas.com
  * Description:       Inti situs EasyKitas: 72 layanan KITAS/Visa/TKA/Legalitas (EN + ID), routing bilingual /id/, form lead + WhatsApp, pengaturan bisnis. Data layanan ikut ter-update otomatis saat plugin diperbarui.
- * Version:           1.0.15
+ * Version:           1.0.16
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            EasyKitas
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EK_CORE_VER', '1.0.15' );
+define( 'EK_CORE_VER', '1.0.16' );
 define( 'EK_CORE_FILE', __FILE__ );
 define( 'EK_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EK_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -67,8 +67,9 @@ add_action(
 						unset( $ek_o[ $ek_k ] );
 					}
 				}
-				if ( isset( $ek_o['whatsapp2'] ) && '6281770999968' === preg_replace( '/\D+/', '', (string) $ek_o['whatsapp2'] ) ) {
-					$ek_o['whatsapp2'] = ''; // nomor kedua dihapus atas permintaan pemilik.
+				if ( ! get_option( 'ek_wa2_restored' ) ) {
+					$ek_o['whatsapp2'] = '6281770999968'; // nomor kedua dikembalikan atas permintaan pemilik (sekali).
+					update_option( 'ek_wa2_restored', 1 );
 				}
 				update_option( 'ek_settings', $ek_o );
 			}
